@@ -260,3 +260,15 @@ button {
     linear-gradient(currentColor, currentColor) 50% 50% / 1px 4px no-repeat,
     linear-gradient(currentColor, currentColor) 50% 50% / 4px 1px no-repeat;
 }
+
+/* Three-view icon: side panel over front + rear. Marks cars with a general-arrangement gallery. */
+.views-icon {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 10px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 100% 4px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 5px 4px no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 100% / 5px 4px no-repeat;
+}

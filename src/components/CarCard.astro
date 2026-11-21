@@ -6,6 +6,7 @@ import {
   commitHash,
   commitMessage,
   headlineSpecs,
+  orthoViews,
   PROPULSION_LABELS,
   spec,
   type Car,
@@ -24,6 +25,7 @@ const hash = commitHash(data.slug);
 const drawing = data.drawings.find((d) => d.view === "side") ?? data.drawings[0];
 const specs = headlineSpecs(data);
 const href = `/cars/${data.slug}/`;
+const hasViews = Boolean(orthoViews(data));
 ---
 
 <li class:list={["commit", data.cutaway && "commit--xray"]} data-brand={brand.slug} data-year={data.year}>
@@ -40,6 +42,13 @@ const href = `/cars/${data.slug}/`;
         data.cutaway && (
           <span class="card__badge" title="Interactive X-ray cutaway on this car's page">
             <span class="xray-icon" aria-hidden="true" />X-ray
+          </span>
+        )
+      }
+      {
+        hasViews && (
+          <span class="card__badge" title="Side, front and rear drawings on this car's page">
+            <span class="views-icon" aria-hidden="true" />3 views
           </span>
         )
       }
@@ -201,6 +210,9 @@ const href = `/cars/${data.slug}/`;
   .card__badge .xray-icon {
     width: 10px;
     height: 10px;
+  }
+  .card__badge + .card__badge {
+    margin-left: -6px;
   }
   .card:hover .card__badge .xray-icon {
     animation: xray-pulse 1.2s var(--ease) infinite;

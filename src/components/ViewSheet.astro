@@ -1,0 +1,390 @@
+---
+import { svgSize } from "../lib/archive";
+
+/**
+ * General-arrangement sheet: side elevation on top, front and rear views below, all drawn
+ * at the same height so their proportions are true to each other (one shared scale), tied
+ * together by projection lines. Any view opens full size in a <dialog> viewer.
+ */
+type View = { src: string; label: string; caption?: string };
+
+interface Props {
+  side: View;
+  front: View;
+  rear: View;
+  /** Overall length and height, if known, for the dimension annotations. */
+  length?: string;
+  height?: string;
+  /** view-transition-name for the side elevation (morph from the timeline card). */
+  transitionName?: string;
+}
+
+const { side, front, rear, length, height, transitionName } = Astro.props;
+
+const views = [
+  { key: "side", code: "A", title: "Side elevation", ...side },
+  { key: "front", code: "B", title: "Front elevation", ...front },
+  { key: "rear", code: "C", title: "Rear elevation", ...rear },
+].map((v) => {
+  const size = svgSize(v.src);
+  return { ...v, ...size, ratio: size.width / size.height };
+});
+const [a, b, c] = views;
+
+// Same rendered height for every view: the bottom row's widths follow the aspect ratios,
+// and the side elevation takes the width that gives it that same height.
+const sideShare = a.ratio / (b.ratio + c.ratio);
+---
+
+<section class="ga" aria-labelledby="ga-title" data-ga>
+  <div class="ga__bar">
+    <h2 id="ga-title" class="label">General arrangement · 3 views</h2>
+    <span class="label ga__hint">Select a view to enlarge</span>
+  </div>
+
+  <div class="ga__sheet ticks">
+    <div class="ga__row ga__row--top">
+      <figure class="ga__view" style={`--k:${sideShare.toFixed(4)}`}>
+        <button type="button" class="ga__open" data-ga-open="0" aria-label={`Enlarge: ${a.label}`}>
+          <img
+            src={a.src}
+            alt={a.label}
+            width={a.width}
+            height={a.height}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            style={transitionName ? `view-transition-name:${transitionName}` : undefined}
+          />
+        </button>
+        <figcaption class="ga__tag label"><b>{a.code}</b> {a.title}</figcaption>
+      </figure>
+    </div>
+
+    <div class="ga__row ga__row--bottom">
+      {
+        [b, c].map((v, i) => (
+          <figure class="ga__view" style={`flex-grow:${v.ratio}`}>
+            <button type="button" class="ga__open" data-ga-open={i + 1} aria-label={`Enlarge: ${v.label}`}>
+              <img src={v.src} alt={v.label} width={v.width} height={v.height} loading="lazy" decoding="async" />
+            </button>
+            <figcaption class="ga__tag label">
+              <b>{v.code}</b> {v.title}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    {
+      (length || height) && (
+        <p class="ga__dims label">
+          {length && <span>Overall length {length}</span>}
+          {height && <span>Overall height {height}</span>}
+          <span>Views at common scale</span>
+        </p>
+      )
+    }
+  </div>
+
+  <dialog class="viewer" aria-labelledby="viewer-title" data-ga-dialog>
+    <div class="viewer__bar">
+      <p id="viewer-title" class="label">
+        <b data-ga-code>A</b> <span data-ga-title>Side elevation</span>
+        <span class="viewer__count">· <span data-ga-index>1</span>/{views.length}</span>
+      </p>
+      <form method="dialog">
+        <button class="btn btn--ghost viewer__close" aria-label="Close viewer">Close ✕</button>
+      </form>
+    </div>
+    <div class="viewer__stage">
+      <img data-ga-img src={a.src} alt={a.label} width={a.width} height={a.height} />
+    </div>
+    <div class="viewer__nav">
+      <button type="button" class="btn btn--ghost" data-ga-step="-1" aria-label="Previous view">
+        <span class="arrow">←</span> Prev
+      </button>
+      <div class="viewer__dots" role="group" aria-label="Views">
+        {
+          views.map((v, i) => (
+            <button type="button" class="viewer__dot" data-ga-go={i} aria-label={v.title} aria-current={i === 0 ? "true" : undefined}>
+              {v.code}
+            </button>
+          ))
+        }
+      </div>
+      <button type="button" class="btn btn--ghost" data-ga-step="1" aria-label="Next view">
+        Next <span class="arrow">→</span>
+      </button>
+    </div>
+  </dialog>
+
+  <script is:inline type="application/json" data-ga-views set:html={JSON.stringify(views.map(({ code, title, src, label, width, height }) => ({ code, title, src, label, width, height })))} />
+</section>
+
+<script>
+  type View = { code: string; title: string; src: string; label: string; width: number; height: number };
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-ga]")) {
+    const dialog = root.querySelector<HTMLDialogElement>("[data-ga-dialog]")!;
+    const img = dialog.querySelector<HTMLImageElement>("[data-ga-img]")!;
+    const code = dialog.querySelector("[data-ga-code]")!;
+    const title = dialog.querySelector("[data-ga-title]")!;
+    const index = dialog.querySelector("[data-ga-index]")!;
+    const dots = [...dialog.querySelectorAll<HTMLButtonElement>("[data-ga-go]")];
+    const views: View[] = JSON.parse(root.querySelector("[data-ga-views]")!.textContent || "[]");
+    let current = 0;
+    let opener: HTMLElement | null = null;
+
+    const show = (i: number) => {
+      current = (i + views.length) % views.length;
+      const v = views[current];
+      const swap = () => {
+        img.src = v.src;
+        img.alt = v.label;
+        img.width = v.width;
+        img.height = v.height;
+        code.textContent = v.code;
+        title.textContent = v.title;
+        index.textContent = String(current + 1);
+        dots.forEach((d, n) => d.toggleAttribute("aria-current", n === current));
+      };
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (dialog.open && document.startViewTransition && !reduce) document.startViewTransition(swap);
+      else swap();
+    };
+
+    root.querySelectorAll<HTMLButtonElement>("[data-ga-open]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        opener = btn;
+        show(Number(btn.dataset.gaOpen));
+        dialog.showModal();
+      }),
+    );
+    dialog.querySelectorAll<HTMLButtonElement>("[data-ga-step]").forEach((btn) =>
+      btn.addEventListener("click", () => show(current + Number(btn.dataset.gaStep))),
+    );
+    dots.forEach((d) => d.addEventListener("click", () => show(Number(d.dataset.gaGo))));
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") show(current + 1);
+      if (e.key === "ArrowLeft") show(current - 1);
+    });
+    // Click on the backdrop closes.
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => opener?.focus());
+  }
+</script>
+
+<style>
+  .ga {
+    margin-top: clamp(24px, 4vw, 48px);
+  }
+  .ga__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .ga__bar h2 {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .ga__sheet {
+    position: relative;
+    display: grid;
+    gap: clamp(20px, 3vw, 36px);
+    padding: clamp(20px, 3vw, 40px);
+    background:
+      linear-gradient(rgb(102 102 102 / 0.08) 1px, transparent 1px) 0 0 / 100% 32px,
+      linear-gradient(90deg, rgb(102 102 102 / 0.08) 1px, transparent 1px) 0 0 / 32px 100%,
+      var(--paper);
+    border: 1px solid var(--line-50);
+  }
+
+  .ga__row {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    --gap: clamp(20px, 4vw, 56px);
+    gap: var(--gap);
+  }
+  /* Projection lines: roof and ground of every view share the same two horizontals. */
+  .ga__row::before,
+  .ga__row::after {
+    content: "";
+    position: absolute;
+    left: calc(-1 * clamp(20px, 3vw, 40px));
+    right: calc(-1 * clamp(20px, 3vw, 40px));
+    border-top: 1px dashed var(--line-30);
+    pointer-events: none;
+  }
+  .ga__row::before {
+    top: 0;
+  }
+  .ga__row::after {
+    bottom: 28px; /* sits on the ground line, above the tag */
+  }
+
+  /* Bottom row width minus its gap, scaled so the side view matches its height. */
+  .ga__row--top .ga__view {
+    width: min(100%, calc((100% - var(--gap)) * var(--k)));
+  }
+  .ga__row--bottom .ga__view {
+    flex-basis: 0;
+    min-width: 0;
+  }
+
+  .ga__view {
+    position: relative;
+    display: grid;
+    gap: 8px;
+  }
+  .ga__open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  .ga__open img {
+    width: 100%;
+    height: auto;
+    transition: transform 400ms var(--ease);
+  }
+  .ga__open:hover img {
+    transform: scale(1.025);
+  }
+  .ga__tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    height: 20px;
+  }
+  .ga__tag b {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    color: var(--ink);
+    font-size: 0.6875rem;
+  }
+
+  .ga__dims {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-30);
+  }
+
+  /* ---------- Viewer dialog ---------- */
+  .viewer {
+    width: min(1200px, calc(100vw - 2 * var(--gutter)));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .viewer::backdrop {
+    background: rgb(255 255 255 / 0.82);
+    backdrop-filter: blur(4px);
+  }
+  .viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    animation: viewer-in 260ms var(--ease);
+  }
+  @keyframes viewer-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+  .viewer__bar,
+  .viewer__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+  }
+  .viewer__bar {
+    border-bottom: 1px solid var(--line-50);
+  }
+  .viewer__bar b {
+    color: var(--ink);
+  }
+  .viewer__nav {
+    border-top: 1px solid var(--line-50);
+  }
+  .viewer__stage {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: clamp(16px, 4vw, 48px);
+    background:
+      linear-gradient(rgb(102 102 102 / 0.08) 1px, transparent 1px) 0 0 / 100% 32px,
+      linear-gradient(90deg, rgb(102 102 102 / 0.08) 1px, transparent 1px) 0 0 / 32px 100%;
+  }
+  .viewer__stage img {
+    width: 100%;
+    max-height: calc(100dvh - 220px);
+    height: auto;
+    object-fit: contain;
+    view-transition-name: ga-viewer;
+  }
+  .viewer__dots {
+    display: flex;
+    gap: 6px;
+  }
+  .viewer__dot {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-50);
+    border-radius: 50%;
+    background: var(--paper);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 160ms var(--ease),
+      color 160ms var(--ease);
+  }
+  .viewer__dot[aria-current] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  @media (max-width: 640px) {
+    .ga__hint {
+      display: none;
+    }
+    /* Stack: each view full width; the common-scale layout needs room. */
+    .ga__row--bottom {
+      flex-direction: column;
+    }
+    .ga__row--top .ga__view {
+      width: 100%;
+    }
+    .ga__row--bottom .ga__view {
+      flex: none;
+    }
+    .ga__row::before,
+    .ga__row::after {
+      display: none;
+    }
+    .viewer__nav .btn {
+      padding: 0 12px;
+    }
+  }
+</style>

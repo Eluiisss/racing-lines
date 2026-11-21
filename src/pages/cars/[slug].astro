@@ -4,11 +4,13 @@ import Base from "../../layouts/Base.astro";
 import BrandMark from "../../components/BrandMark.astro";
 import Drawing from "../../components/Drawing.astro";
 import EngineBay from "../../components/EngineBay.astro";
+import ViewSheet from "../../components/ViewSheet.astro";
 import {
   brandOf,
   commitHash,
   commitMessage,
   getArchive,
+  orthoViews,
   PROPULSION_LABELS,
   spec,
   type Car,
@@ -32,7 +34,11 @@ interface Props {
 const { car, prev, next, all } = Astro.props;
 const { data } = car;
 const brand = brandOf(data);
-const [main, ...more] = data.drawings;
+const ortho = orthoViews(data);
+// Side view leads; with a full orthographic set, the extra views beyond side/front/rear stay below.
+const sideFirst = [...data.drawings].sort((a, b) => Number(b.view === "side") - Number(a.view === "side"));
+const [main, ...rest] = sideFirst;
+const more = ortho ? rest.filter((d) => d !== ortho.front && d !== ortho.rear) : rest;
 
 const groups = [
   { title: "Powertrain", rows: data.specifications.powertrain },
@@ -88,7 +94,20 @@ if (related.length === 0) {
     {data.introduction && <p class="sheet__intro">{data.introduction}</p>}
 
     {
-      main && (
+      ortho && (
+        <ViewSheet
+          side={ortho.side}
+          front={ortho.front}
+          rear={ortho.rear}
+          length={spec(data, "Length")}
+          height={spec(data, "Height")}
+          transitionName={`drawing-${data.slug}`}
+        />
+      )
+    }
+
+    {
+      !ortho && main && (
         <section class="gallery" aria-label="Drawings">
           <div class="gallery__main ticks">
             <Drawing

@@ -1,0 +1,64 @@
+{
+  "slug": "peugeot-207-super-2000",
+  "status": "published",
+  "make": "Peugeot",
+  "model": "207 Super 2000",
+  "year": 2007,
+  "country": "France",
+  "designation": "Group S2000 rally car",
+  "propulsion": "naturally-aspirated",
+  "introduction": "Peugeot Sport built the 207 Super 2000 to the FIA's S2000 rules, pairing a naturally aspirated 2.0-litre four with four-wheel drive and a sequential gearbox. It dominated the early Intercontinental Rally Challenge, winning the drivers' title in each of 2007, 2008 and 2009.",
+  "drawings": [
+    {
+      "src": "/drawings/peugeot-207-super-2000/peugeot-207-super-2000.svg",
+      "view": "side",
+      "label": "Peugeot 207 Super 2000, side elevation"
+    }
+  ],
+  "specifications": {
+    "powertrain": [
+      { "label": "Engine", "value": "2.0-litre (1,998 cc) naturally aspirated inline-4, 16 valves (EW10 J4S)" },
+      { "label": "Power", "value": "280 hp" },
+      { "label": "Transmission", "value": "SADEV 6-speed sequential, AP Racing clutch" }
+    ],
+    "chassis": [
+      { "label": "Layout", "value": "Front-engine, four-wheel drive" }
+    ],
+    "dimensions": []
+  },
+  "history": {
+    "format": "highlights",
+    "entries": [
+      {
+        "title": "First outing at Antibes",
+        "detail": "Peugeot revealed the 207 S2000 in 2006 and gave it its first run at the Rallye d'Antibes that year, with Gilles Panizzi at the wheel.",
+        "year": 2006
+      },
+      {
+        "title": "IRC champion at the first attempt",
+        "detail": "Enrique García-Ojeda won the 2007 Intercontinental Rally Challenge drivers' title in a 207 S2000, and Peugeot took the manufacturers' crown.",
+        "year": 2007
+      },
+      {
+        "title": "Three titles in a row",
+        "detail": "Nicolas Vouilloz in 2008 and Kris Meeke in 2009 extended the run, giving the 207 S2000 three consecutive IRC drivers' championships before Škoda's Fabia S2000 took over.",
+        "year": 2009
+      }
+    ]
+  },
+  "relatedCars": [],
+  "sources": [
+    {
+      "title": "Peugeot 207 S2000 (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Peugeot_207_S2000"
+    },
+    {
+      "title": "Intercontinental Rally Challenge (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Intercontinental_Rally_Challenge"
+    },
+    {
+      "title": "Supercars.net: 2007 Peugeot 207 S2000",
+      "url": "https://www.supercars.net/blog/2007-peugeot-207-s2000/"
+    }
+  ]
+}

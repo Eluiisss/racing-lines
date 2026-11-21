@@ -13,6 +13,16 @@
       "src": "/drawings/aston-martin-valkyrie/aston-martin-valkyrie.svg",
       "view": "side",
       "label": "Aston Martin Valkyrie AMR Pro, side elevation"
+    },
+    {
+      "src": "/drawings/aston-martin-valkyrie/aston-martin-valkyrie-front.svg",
+      "view": "front",
+      "label": "Aston Martin Valkyrie AMR Pro, front elevation"
+    },
+    {
+      "src": "/drawings/aston-martin-valkyrie/aston-martin-valkyrie-rear.svg",
+      "view": "rear",
+      "label": "Aston Martin Valkyrie AMR Pro, rear elevation"
     }
   ],
   "specifications": {
