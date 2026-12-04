@@ -4,13 +4,12 @@ import Base from "../../layouts/Base.astro";
 import BrandMark from "../../components/BrandMark.astro";
 import Drawing from "../../components/Drawing.astro";
 import EngineBay from "../../components/EngineBay.astro";
-import ViewSheet from "../../components/ViewSheet.astro";
+import DrawingSlider from "../../components/DrawingSlider.astro";
 import {
   brandOf,
   commitHash,
   commitMessage,
   getArchive,
-  orthoViews,
   PROPULSION_LABELS,
   spec,
   type Car,
@@ -34,11 +33,6 @@ interface Props {
 const { car, prev, next, all } = Astro.props;
 const { data } = car;
 const brand = brandOf(data);
-const ortho = orthoViews(data);
-// Side view leads; with a full orthographic set, the extra views beyond side/front/rear stay below.
-const sideFirst = [...data.drawings].sort((a, b) => Number(b.view === "side") - Number(a.view === "side"));
-const [main, ...rest] = sideFirst;
-const more = ortho ? rest.filter((d) => d !== ortho.front && d !== ortho.rear) : rest;
 
 const groups = [
   { title: "Powertrain", rows: data.specifications.powertrain },
@@ -94,41 +88,12 @@ if (related.length === 0) {
     {data.introduction && <p class="sheet__intro">{data.introduction}</p>}
 
     {
-      ortho && (
-        <ViewSheet
-          side={ortho.side}
-          front={ortho.front}
-          rear={ortho.rear}
+      data.drawings.length > 0 && (
+        <DrawingSlider
+          drawings={data.drawings}
           length={spec(data, "Length")}
-          height={spec(data, "Height")}
           transitionName={`drawing-${data.slug}`}
         />
-      )
-    }
-
-    {
-      !ortho && main && (
-        <section class="gallery" aria-label="Drawings">
-          <div class="gallery__main ticks">
-            <Drawing
-              src={main.src}
-              alt={main.label}
-              length={spec(data, "Length")}
-              eager
-              transitionName={`drawing-${data.slug}`}
-            />
-            {main.caption && <p class="gallery__caption">{main.caption}</p>}
-          </div>
-          {more.length > 0 && (
-            <ul class="gallery__more">
-              {more.map((d) => (
-                <li>
-                  <Drawing src={d.src} alt={d.label} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
       )
     }
 
@@ -315,30 +280,6 @@ if (related.length === 0) {
     margin-top: 24px;
     font-size: var(--step-1);
     line-height: 1.5;
-  }
-
-  .gallery {
-    display: grid;
-    gap: 16px;
-    margin-top: clamp(24px, 4vw, 48px);
-  }
-  .gallery__main {
-    padding: clamp(12px, 2vw, 24px);
-    background: var(--paper);
-    border: 1px solid var(--line-50);
-  }
-  .gallery__caption {
-    margin-top: 12px;
-    color: var(--line);
-    font-size: var(--step--1);
-  }
-  .gallery__more {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
   .sheet__body {

@@ -1,0 +1,688 @@
+---
+import { svgSize } from "../lib/archive";
+
+/**
+ * Drawing slider with a magnifying loupe.
+ *
+ * - Native scroll-snap track (swipe, trackpad and momentum for free), Prev/Next + view tabs
+ *   below, arrow keys on the focused track. Wraps around at the ends.
+ * - Loupe: on fine pointers it follows the cursor; on touch, press-and-hold summons it above
+ *   the finger (so the finger never covers what is magnified) and dragging moves it. A quick
+ *   swipe still changes slide. Drawings are SVG, so magnification stays sharp at any zoom.
+ */
+type DrawingIn = { src: string; view: string; label: string };
+
+interface Props {
+  drawings: DrawingIn[];
+  /** Overall length, drawn as a dimension line under the side elevation. */
+  length?: string;
+  /** view-transition-name for the side elevation (morph from the timeline card). */
+  transitionName?: string;
+}
+
+const VIEW_TITLES: Record<string, string> = {
+  side: "Side elevation",
+  front: "Front elevation",
+  rear: "Rear elevation",
+  "front-three-quarter": "Front three-quarter",
+  "rear-three-quarter": "Rear three-quarter",
+  top: "Plan view",
+  interior: "Interior",
+  detail: "Detail",
+  other: "Drawing",
+};
+const ORDER = ["side", "front", "rear", "front-three-quarter", "rear-three-quarter", "top", "interior", "detail", "other"];
+
+const { drawings, length, transitionName } = Astro.props;
+const slides = [...drawings]
+  .sort((a, b) => ORDER.indexOf(a.view) - ORDER.indexOf(b.view))
+  .map((d, i) => ({
+    ...d,
+    ...svgSize(d.src),
+    code: String.fromCharCode(65 + i),
+    title: VIEW_TITLES[d.view] ?? "Drawing",
+  }));
+const many = slides.length > 1;
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<section class="slider" data-slider aria-labelledby="drawings-title" aria-roledescription="carousel">
+  <div class="slider__bar">
+    <h2 id="drawings-title" class="label">
+      {many ? `Drawings · ${slides.length} views` : "Drawing"}
+    </h2>
+    <div class="slider__tools">
+      <span class="label slider__hint slider__hint--fine">Hover to magnify</span>
+      <span class="label slider__hint slider__hint--touch">Hold to magnify</span>
+      <span class="label slider__hint slider__hint--off">Loupe off</span>
+      <div class="zoom" role="group" aria-label="Loupe magnification">
+        <button type="button" class="zoom__btn zoom__btn--off" data-zoom="0" aria-pressed="false" aria-label="Turn the loupe off">
+          Off
+        </button>
+        {
+          [2, 3, 4].map((z) => (
+            <button type="button" class="zoom__btn" data-zoom={z} aria-pressed={z === 3 ? "true" : "false"} aria-label={`Magnify ${z} times`}>
+              {z}×
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="slider__viewport ticks">
+    <ul
+      class="slider__track"
+      data-track
+      tabindex="0"
+      aria-label={many ? "Drawings. Use the left and right arrow keys to change view, plus and minus to zoom the loupe." : "Drawing"}
+    >
+      {
+        slides.map((s, i) => (
+          <li
+            class="slide"
+            data-slide
+            data-src={s.src}
+            data-w={s.width}
+            data-h={s.height}
+            data-code={s.code}
+            data-title={s.title}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${slides.length}: ${s.title}`}
+          >
+            <div class="slide__frame">
+              <img
+                src={s.src}
+                alt={s.label}
+                width={s.width}
+                height={s.height}
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchpriority={i === 0 ? "high" : "auto"}
+                decoding="async"
+                draggable="false"
+                style={i === 0 && transitionName ? `view-transition-name:${transitionName}` : undefined}
+              />
+            </div>
+            {s.view === "side" && length && (
+              <div class="dim" aria-label={`Overall length ${length}`}>
+                <span>{length}</span>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="loupe" data-loupe aria-hidden="true"></div>
+
+    <p class="hud label" aria-hidden="true">
+      <b data-hud-code>{slides[0]?.code}</b>
+      <span data-hud-title>{slides[0]?.title}</span>
+      <span class="hud__zoom">· <span data-hud-zoom>3</span>× · X <b data-hud-x>0000</b> Y <b data-hud-y>0000</b></span>
+    </p>
+  </div>
+
+  {
+    many && (
+      <nav class="slider__nav" aria-label="Drawing views">
+        <button type="button" class="btn btn--ghost slider__step" data-step="-1" aria-label="Previous view">
+          <span class="arrow">←</span>
+          <span class="slider__step-text">Prev</span>
+        </button>
+        <ol class="tabs">
+          {slides.map((s, i) => (
+            <li>
+              <button
+                type="button"
+                class="tab"
+                data-go={i}
+                aria-label={`Show ${s.title.toLowerCase()}`}
+                aria-current={i === 0 ? "true" : undefined}
+              >
+                <span class="tab__code">{s.code}</span>
+                <span class="tab__title">{s.title}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <span class="label slider__count" aria-hidden="true">
+          <b data-count>01</b> / {pad(slides.length)}
+        </span>
+        <button type="button" class="btn btn--ghost slider__step" data-step="1" aria-label="Next view">
+          <span class="slider__step-text">Next</span>
+          <span class="arrow">→</span>
+        </button>
+      </nav>
+    )
+  }
+  <p class="visually-hidden" aria-live="polite" data-live></p>
+</section>
+
+<script>
+  const HOLD_MS = 280;
+  const MOVE_TOLERANCE = 10;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-slider]")) {
+    const track = root.querySelector<HTMLElement>("[data-track]")!;
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-slide]")];
+    const loupe = root.querySelector<HTMLElement>("[data-loupe]")!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-go]")];
+    const zoomBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-zoom]")];
+    const $ = (sel: string) => root.querySelector<HTMLElement>(sel);
+    const count = $("[data-count]");
+    const live = $("[data-live]");
+    const hud = {
+      code: $("[data-hud-code]"),
+      title: $("[data-hud-title]"),
+      zoom: $("[data-hud-zoom]"),
+      x: $("[data-hud-x]"),
+      y: $("[data-hud-y]"),
+    };
+    const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let index = 0;
+    let zoom = 3;
+
+    // ---------- Slides ----------
+    const go = (i: number) => {
+      const n = slides.length;
+      const target = ((i % n) + n) % n;
+      track.scrollTo({ left: target * track.clientWidth, behavior: reduce() ? "auto" : "smooth" });
+    };
+
+    const sync = () => {
+      const i = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+      if (i === index || !slides[i]) return;
+      index = i;
+      const s = slides[i].dataset;
+      tabs.forEach((t, n) => t.toggleAttribute("aria-current", n === i));
+      if (count) count.textContent = String(i + 1).padStart(2, "0");
+      if (hud.code) hud.code.textContent = s.code ?? "";
+      if (hud.title) hud.title.textContent = s.title ?? "";
+      if (live) live.textContent = `${s.title}, view ${i + 1} of ${slides.length}`;
+    };
+    let ticking = false;
+    track.addEventListener(
+      "scroll",
+      () => {
+        hideLoupe();
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          sync();
+        });
+      },
+      { passive: true },
+    );
+
+    root.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((b) =>
+      b.addEventListener("click", () => go(index + Number(b.dataset.step))),
+    );
+    tabs.forEach((t) => t.addEventListener("click", () => go(Number(t.dataset.go))));
+
+    /** 0 = loupe off; otherwise 2–4×. The viewer's choice is remembered (best effort). */
+    const ZOOM_KEY = "racing-lines:loupe-zoom";
+    const setZoom = (z: number, remember = true) => {
+      zoom = z <= 0 ? 0 : Math.min(Math.max(z, 2), 4);
+      zoomBtns.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.zoom) === zoom)));
+      root.classList.toggle("is-loupe-off", zoom === 0);
+      if (hud.zoom && zoom) hud.zoom.textContent = String(zoom);
+      if (zoom === 0) hideLoupe();
+      else if (last) place(last.x, last.y, last.touch);
+      if (remember) {
+        try {
+          localStorage.setItem(ZOOM_KEY, String(zoom));
+        } catch {
+          /* storage unavailable: the choice lasts for this page only */
+        }
+      }
+    };
+    zoomBtns.forEach((b) => b.addEventListener("click", () => setZoom(Number(b.dataset.zoom))));
+
+    track.addEventListener("keydown", (e) => {
+      const keys: Record<string, () => void> = {
+        ArrowRight: () => go(index + 1),
+        ArrowLeft: () => go(index - 1),
+        Home: () => go(0),
+        End: () => go(slides.length - 1),
+        // Off → 2× → 3× → 4× and back down.
+        "+": () => setZoom(zoom === 0 ? 2 : zoom + 1),
+        "=": () => setZoom(zoom === 0 ? 2 : zoom + 1),
+        "-": () => setZoom(zoom <= 2 ? 0 : zoom - 1),
+      };
+      const fn = keys[e.key];
+      if (fn) {
+        e.preventDefault();
+        fn();
+      }
+    });
+
+    // ---------- Loupe ----------
+    let last: { x: number; y: number; touch: boolean } | null = null;
+
+    /** The drawn content box of the active slide's image (object-fit: contain). */
+    const contentBox = () => {
+      const slide = slides[index];
+      const img = slide.querySelector("img")!;
+      const r = img.getBoundingClientRect();
+      const ratio = Number(slide.dataset.w) / Number(slide.dataset.h);
+      let w = r.width;
+      let h = r.height;
+      if (w / h > ratio) w = h * ratio;
+      else h = w / ratio;
+      return { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, w, h, slide };
+    };
+
+    function place(clientX: number, clientY: number, touch: boolean) {
+      if (zoom === 0) return hideLoupe();
+      last = { x: clientX, y: clientY, touch };
+      const box = contentBox();
+      const fx = (clientX - box.left) / box.w;
+      const fy = (clientY - box.top) / box.h;
+      if (fx < -0.02 || fx > 1.02 || fy < -0.02 || fy > 1.02) return hideLoupe();
+
+      const vp = loupe.parentElement!.getBoundingClientRect();
+      const d = loupe.offsetWidth;
+      // On touch, lift the lens above the finger.
+      const cx = clientX - vp.left;
+      const cy = clientY - vp.top - (touch ? d * 0.75 : 0);
+      const bw = box.w * zoom;
+      const bh = box.h * zoom;
+      loupe.style.transform = `translate(${cx - d / 2}px, ${cy - d / 2}px)`;
+      loupe.style.backgroundImage = `url("${box.slide.dataset.src}")`;
+      loupe.style.backgroundSize = `${bw}px ${bh}px`;
+      loupe.style.backgroundPosition = `${d / 2 - fx * bw}px ${d / 2 - fy * bh}px`;
+      loupe.classList.add("is-on");
+      loupe.classList.toggle("is-touch", touch);
+      root.classList.add("is-magnifying");
+
+      if (hud.x) hud.x.textContent = String(Math.round(fx * Number(box.slide.dataset.w))).padStart(4, "0");
+      if (hud.y) hud.y.textContent = String(Math.round(fy * Number(box.slide.dataset.h))).padStart(4, "0");
+    }
+
+    function hideLoupe() {
+      last = null;
+      loupe.classList.remove("is-on");
+      root.classList.remove("is-magnifying");
+    }
+
+    // Mouse / pen: follow the cursor.
+    track.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "touch") place(e.clientX, e.clientY, false);
+    });
+    track.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "touch") hideLoupe();
+    });
+
+    // Touch: press-and-hold to magnify, drag to move; a quick swipe still scrolls.
+    let holdTimer = 0;
+    let holding = false;
+    let start = { x: 0, y: 0 };
+    track.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1 || zoom === 0) return; // loupe off: touches are plain swipes
+        const t = e.touches[0];
+        start = { x: t.clientX, y: t.clientY };
+        window.clearTimeout(holdTimer);
+        holdTimer = window.setTimeout(() => {
+          holding = true;
+          navigator.vibrate?.(8);
+          place(start.x, start.y, true);
+        }, HOLD_MS);
+      },
+      { passive: true },
+    );
+    track.addEventListener(
+      "touchmove",
+      (e) => {
+        const t = e.touches[0];
+        if (holding) {
+          e.preventDefault(); // keep the page and the slider still while magnifying
+          place(t.clientX, t.clientY, true);
+        } else if (Math.hypot(t.clientX - start.x, t.clientY - start.y) > MOVE_TOLERANCE) {
+          window.clearTimeout(holdTimer);
+        }
+      },
+      { passive: false },
+    );
+    const endTouch = () => {
+      window.clearTimeout(holdTimer);
+      holding = false;
+      hideLoupe();
+    };
+    track.addEventListener("touchend", endTouch);
+    track.addEventListener("touchcancel", endTouch);
+    track.addEventListener("contextmenu", (e) => {
+      if (holding) e.preventDefault();
+    });
+
+    window.addEventListener("resize", () => go(index), { passive: true });
+
+    // Restore the viewer's last loupe setting (after the loupe state above exists).
+    try {
+      const saved = localStorage.getItem(ZOOM_KEY);
+      if (saved !== null && [0, 2, 3, 4].includes(Number(saved))) setZoom(Number(saved), false);
+    } catch {
+      /* keep the default */
+    }
+  }
+</script>
+
+<style>
+  .slider {
+    margin-top: clamp(24px, 4vw, 48px);
+  }
+  .slider__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 10px;
+  }
+  .slider__bar h2 {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .slider__tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .slider__hint--touch {
+    display: none;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .slider__hint--fine {
+      display: none;
+    }
+    .slider__hint--touch {
+      display: inline;
+    }
+  }
+  /* Loupe off: one hint, normal cursor. */
+  .slider__hint--off,
+  .is-loupe-off .slider__hint--fine,
+  .is-loupe-off .slider__hint--touch {
+    display: none;
+  }
+  .is-loupe-off .slider__hint--off {
+    display: inline;
+  }
+  .is-loupe-off .slide__frame img {
+    cursor: auto;
+  }
+  .zoom__btn--off {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .zoom {
+    display: flex;
+    border: 1px solid var(--line-50);
+  }
+  .zoom__btn {
+    min-width: 44px;
+    min-height: 36px;
+    padding: 0 8px;
+    border: 0;
+    background: var(--paper);
+    font-size: var(--step--1);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 160ms var(--ease),
+      color 160ms var(--ease);
+  }
+  .zoom__btn + .zoom__btn {
+    border-left: 1px solid var(--line-30);
+  }
+  .zoom__btn:hover {
+    background: var(--wash-strong);
+  }
+  .zoom__btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ---------- Viewport + track ---------- */
+  .slider__viewport {
+    position: relative;
+    border: 1px solid var(--line-50);
+    background:
+      linear-gradient(rgb(102 102 102 / 0.08) 1px, transparent 1px) 0 0 / 100% 32px,
+      linear-gradient(90deg, rgb(102 102 102 / 0.08) 1px, transparent 1px) 0 0 / 32px 100%,
+      var(--paper);
+  }
+  .slider__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .slider__track::-webkit-scrollbar {
+    display: none;
+  }
+  .slider__track:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -4px;
+  }
+
+  .slide {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 10px;
+    aspect-ratio: 16 / 7;
+    padding: clamp(16px, 3vw, 40px);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .slide__frame {
+    min-height: 0;
+  }
+  .slide__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    -webkit-touch-callout: none;
+    cursor: crosshair;
+  }
+
+  .dim {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 14px;
+    border-inline: 1px solid var(--line-80);
+  }
+  .dim::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    border-top: 1px solid var(--line-80);
+  }
+  .dim span {
+    position: relative;
+    padding-inline: 10px;
+    background: var(--paper);
+    font-size: var(--step--1);
+    line-height: 14px;
+    color: var(--line);
+  }
+
+  /* ---------- Loupe: the X-ray lens, magnifying ---------- */
+  .loupe {
+    --d: clamp(150px, 20vw, 260px);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    width: var(--d);
+    height: var(--d);
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background-color: var(--paper);
+    background-repeat: no-repeat;
+    box-shadow:
+      0 0 0 6px rgb(255 255 255 / 0.7),
+      0 18px 40px -20px rgb(44 44 44 / 0.6);
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      opacity 160ms var(--ease),
+      scale 200ms var(--ease);
+    will-change: transform;
+  }
+  .loupe.is-on {
+    opacity: 1;
+    scale: 1;
+  }
+  /* Crosshair ticks, as on the X-ray lens. */
+  .loupe::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      linear-gradient(var(--ink), var(--ink)) 50% 0 / 1px 12px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 50% 100% / 1px 12px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 0 50% / 12px 1px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 100% 50% / 12px 1px no-repeat;
+  }
+  /* Touch: a stem pointing down to the finger. */
+  .loupe.is-touch::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    height: calc(var(--d) * 0.25 - 6px);
+    border-left: 1.5px dashed var(--ink);
+  }
+
+  .hud {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 8px;
+    background: rgb(255 255 255 / 0.85);
+    border: 1px solid var(--line-30);
+    font-size: 0.6875rem;
+    pointer-events: none;
+  }
+  .hud b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .hud__zoom {
+    display: none;
+  }
+  .is-magnifying .hud__zoom {
+    display: inline;
+  }
+
+  /* ---------- Navigation ---------- */
+  .slider__nav {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px 0 8px;
+    border: 1px solid var(--line-50);
+    background: var(--paper);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      border-color 160ms var(--ease),
+      background-color 160ms var(--ease),
+      color 160ms var(--ease),
+      transform 160ms var(--ease);
+  }
+  .tab:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .tab:active {
+    transform: translateY(1px);
+  }
+  .tab__code {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.6875rem;
+  }
+  .tab[aria-current] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .slider__count {
+    white-space: nowrap;
+  }
+  .slider__count b {
+    color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .slide {
+      aspect-ratio: 3 / 2;
+    }
+    .loupe {
+      --d: 150px;
+    }
+    .tab__title {
+      display: none;
+    }
+    .tab {
+      padding: 0 10px;
+    }
+    .slider__step-text {
+      display: none;
+    }
+    .slider__step {
+      padding: 0 14px;
+    }
+    .slider__count {
+      display: none;
+    }
+    .slider__nav {
+      grid-template-columns: auto 1fr auto;
+    }
+  }
+</style>

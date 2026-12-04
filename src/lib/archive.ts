@@ -88,18 +88,6 @@ export function svgSize(src: string): { width: number; height: number } {
   return size;
 }
 
-/**
- * The orthographic set (side, front, rear) when a car has all three views; otherwise undefined.
- * Drives the general-arrangement gallery and the "3 views" badge.
- */
-export function orthoViews(car: CarData) {
-  const pick = (view: string) => car.drawings.find((d) => d.view === view);
-  const side = pick("side");
-  const front = pick("front");
-  const rear = pick("rear");
-  return side && front && rear ? { side, front, rear } : undefined;
-}
-
 /** Find a specification value by label across all groups (case-insensitive). */
 export function spec(car: CarData, label: string): string | undefined {
   const wanted = label.toLowerCase();

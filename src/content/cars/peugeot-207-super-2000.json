@@ -13,6 +13,16 @@
       "src": "/drawings/peugeot-207-super-2000/peugeot-207-super-2000.svg",
       "view": "side",
       "label": "Peugeot 207 Super 2000, side elevation"
+    },
+    {
+      "src": "/drawings/peugeot-207-super-2000/peugeot-207-super-2000-front.svg",
+      "view": "front",
+      "label": "Peugeot 207 Super 2000, front elevation"
+    },
+    {
+      "src": "/drawings/peugeot-207-super-2000/peugeot-207-super-2000-rear.svg",
+      "view": "rear",
+      "label": "Peugeot 207 Super 2000, rear elevation"
     }
   ],
   "specifications": {

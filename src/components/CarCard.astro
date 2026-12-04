@@ -6,7 +6,6 @@ import {
   commitHash,
   commitMessage,
   headlineSpecs,
-  orthoViews,
   PROPULSION_LABELS,
   spec,
   type Car,
@@ -25,7 +24,7 @@ const hash = commitHash(data.slug);
 const drawing = data.drawings.find((d) => d.view === "side") ?? data.drawings[0];
 const specs = headlineSpecs(data);
 const href = `/cars/${data.slug}/`;
-const hasViews = Boolean(orthoViews(data));
+const views = data.drawings.length;
 ---
 
 <li class:list={["commit", data.cutaway && "commit--xray"]} data-brand={brand.slug} data-year={data.year}>
@@ -46,9 +45,9 @@ const hasViews = Boolean(orthoViews(data));
         )
       }
       {
-        hasViews && (
-          <span class="card__badge" title="Side, front and rear drawings on this car's page">
-            <span class="views-icon" aria-hidden="true" />3 views
+        views > 1 && (
+          <span class="card__badge" title={`${views} drawings with a magnifying loupe on this car's page`}>
+            <span class="views-icon" aria-hidden="true" />{views} views
           </span>
         )
       }

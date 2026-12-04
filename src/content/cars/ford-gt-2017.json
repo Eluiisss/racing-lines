@@ -13,6 +13,16 @@
       "src": "/drawings/ford-gt/ford-gt.svg",
       "view": "side",
       "label": "Ford GT (second generation), side elevation"
+    },
+    {
+      "src": "/drawings/ford-gt/ford-gt-front.svg",
+      "view": "front",
+      "label": "Ford GT (second generation), front elevation"
+    },
+    {
+      "src": "/drawings/ford-gt/ford-gt-rear.svg",
+      "view": "rear",
+      "label": "Ford GT (second generation), rear elevation"
     }
   ],
   "cutaway": {
