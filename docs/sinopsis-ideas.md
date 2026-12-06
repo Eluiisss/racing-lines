@@ -1,6 +1,6 @@
 # Sinopsis · Banco de ideas: presentación de vehículos
 
-Estado a 6 de diciembre de 2026. Este documento recoge las tres ideas del banco de ideas, las decisiones tomadas, lo que ya existe en el repositorio y lo que queda por hacer.
+Estado a 6 de diciembre de 2026. Este documento recoge las tres ideas del banco de ideas, las decisiones tomadas, lo que ya existe en el repositorio y lo que queda por hacer. La tercera idea, las ruedas en la Home, se probó y se descartó.
 
 ## Idea central
 
@@ -8,9 +8,9 @@ Cada coche del archivo es un **commit**. La ficha JSON (`src/content/cars/<slug>
 
 1. el **reel de presentación** (vídeo),
 2. la **portada** de la publicación en Instagram y la imagen previa (`poster`) del vídeo en la web,
-3. su presencia en la **Home**: línea de tiempo, índice y, más adelante, la lámina de ruedas.
+3. su presencia en la **Home**: línea de tiempo e índice de modelos.
 
-El hilo visual común es **año + rueda**. La rueda es el primer trazo de cada reel. El año es el protagonista de la portada y el eje de la línea de tiempo de la Home.
+El hilo visual común es el **año**: protagonista de la portada y eje de la línea de tiempo de la Home. La rueda sigue siendo el primer trazo de cada reel, pero ya no tiene presencia propia en la web.
 
 ## 1 · Reel de presentación por coche (hecho)
 
@@ -56,37 +56,46 @@ El hilo visual común es **año + rueda**. La rueda es el primer trazo de cada r
 - **Saltar del poster al vídeo:** en la web, el `poster` (frame 140) da paso al frame 0 (hoja vacía) al pulsar play. Es un salto aceptable, pero hay que revisarlo cuando se integre en la ficha.
 - **No mover la línea:** una vez publicadas las primeras portadas, no hay que cambiar la altura de la escala (`SCALE.y` en `carReel/scenes.tsx`) ni el diseño de la línea, o se rompe la cadena.
 
-## 3 · Llantas y neumáticos en la Home (pendiente)
+## 3 · Llantas y neumáticos en la Home (descartado el 6 de diciembre)
 
-Se han extraído de cada dibujo las ruedas (llanta y neumático) de cada coche. Propuestas, por orden de preferencia:
+Se extrajeron de cada dibujo las ruedas (llanta y neumático) en SVG, en vista oblicua 3/4, y se probaron tres formas de llevarlas a la web. Ninguna terminó de convencer, así que la característica se eliminó del repositorio: los SVG de las ruedas, el campo `wheel` de las fichas JSON y su esquema, y los componentes.
 
-1. **Lámina de ruedas a escala:** una sección nueva en la Home, ordenada por año. Todas las ruedas aparecen a su diámetro real relativo, con su medida al pie (p. ej. 5.60-15 en el Beetle). Al pasar el ratón, la rueda gira media vuelta y enlaza a la ficha. Además de decorar, cuenta cómo ha crecido la rueda a lo largo de los años. Hace falta un campo nuevo en la ficha JSON (p. ej. `wheel`: llanta, neumático, diámetro).
-2. **Las ruedas como nodos del árbol de commits:** cada nodo de la línea de tiempo es la rueda de su coche y gira según la velocidad del scroll. Es muy elegante, pero a 44–72 px el detalle se pierde y haría falta una versión simplificada del trazo.
-3. **Detalles pequeños:** el botón de orden ascendente/descendente gira una rueda en un sentido u otro, o una rueda hace de indicador de progreso del scroll.
+**Lo que se probó:**
 
-**Requisitos comunes:**
+1. **Modelo por capas que gira:** las ruedas se reconstruían por capas a una perspectiva común para poder girarlas. El resultado no era el esperado: escalones entre anillos y radios que se "retorcían" al girar (sobre todo en el 207), porque los dibujos no tienen una profundidad coherente con la rueda real.
+2. **Lámina a escala:** sección "Wheels to scale" con cada dibujo original escalado a su diámetro real (de 589 mm en el AE86 a 710 mm en el Valkyrie) sobre una línea de suelo común, con cotas y medidas. Gustó el concepto, pero se descartó.
+3. **Fila pequeña antes del footer:** todas las ruedas en miniatura en la Home, y la rueda de cada coche en su ficha, sin datos. Tampoco terminó de encajar.
 
-- **SVG preparados para girar:** cuadrados, con el buje en el centro.
-- **Accesibilidad:** respetar `prefers-reduced-motion`.
-- **Paleta:** mantener el monocromo de `DESIGN.md` (#FFFFFF, #666666 con opacidad del 30 al 80 %, #2C2C2C).
+**Si se retoma:**
 
-**Pendiente de saber:** dónde están los archivos de las ruedas extraídas.
+- **Dibujos:** pensarlos desde el principio para el uso que se les vaya a dar. Para girar hacen falta vistas de frente (circulares), cuadradas y con el buje en el centro; las vistas oblicuas solo sirven como imagen fija.
+- **Medidas investigadas** (eje delantero; diámetro total del neumático):
 
-## Cómo se conectan las tres ideas
+  | Coche | Llanta | Neumático | Ø | Nota |
+  |---|---|---|---|---|
+  | Volkswagen Beetle 1963 | 4J × 15 | 5.60-15 | 655 mm | Diagonal de origen |
+  | Toyota Sprinter Trueno AE86 | 5.5J × 13 | 185/70 R13 | 589 mm | Algunas versiones, 14" con 185/60 R14 |
+  | Peugeot 207 Super 2000 | 8J × 18 | 20/65-18 | ≈650 mm | Estimado; asfalto |
+  | Ford GT 2017 | 20" | 245/35 ZR20 | 680 mm | Detrás, 325/30 ZR20 |
+  | Aston Martin Valkyrie AMR Pro | 18" magnesio | slick Michelin (≈29/71-18) | ≈710 mm | Estimado, según el AMR-LMH |
 
-| Pieza | Rueda | Año | Commit |
-|---|---|---|---|
-| Reel | Primer trazo: el dibujo arranca en la rueda delantera | Escena 2, el contador | Intro `git checkout <hash>` y tarjeta final |
-| Portada (frame 140) | — | El protagonista | Hash en la esquina, coches anteriores como nodos, línea continua en el perfil |
-| Home | Lámina de ruedas, o ruedas como nodos | Eje de la línea de tiempo | Árbol de commits |
-| Ficha web | Vídeo 4:5 (pendiente de integrar) | Ficha técnica | Hash del coche |
+- **Requisitos:** respetar `prefers-reduced-motion` y el monocromo de `DESIGN.md` (#FFFFFF, #666666 con opacidad del 30 al 80 %, #2C2C2C).
+
+## Cómo se conectan las ideas
+
+| Pieza | Año | Commit |
+|---|---|---|
+| Reel | Escena 2, el contador | Intro `git checkout <hash>` y tarjeta final |
+| Portada (frame 140) | El protagonista | Hash en la esquina, coches anteriores como nodos, línea continua en el perfil |
+| Home | Eje de la línea de tiempo | Árbol de commits e índice de modelos |
+| Ficha web | Ficha técnica; vídeo 4:5 pendiente de integrar | Hash del coche |
 
 Recorrido completo:
 
 1. **Instagram:** el perfil, un muro de años encadenados, lleva al Reel.
 2. **Reel:** la rueda se convierte en el coche y el reel termina con la firma.
 3. **Web:** la ficha reproduce el mismo vídeo.
-4. **Home:** la lámina de ruedas y la línea de tiempo devuelven a las fichas.
+4. **Home:** la línea de tiempo y el índice devuelven a las fichas.
 
 ## Aparcado
 
@@ -96,5 +105,4 @@ Recorrido completo:
 ## Siguientes pasos
 
 1. **Integrar el vídeo en la ficha:** `reel-4x5.mp4` en `src/pages/cars/[slug]`, en bucle, sin sonido, con `poster.png`, `preload="none"` y una alternativa cuando el sistema pide reducir el movimiento (`prefers-reduced-motion`).
-2. **Ruedas en la Home:** elegir entre las propuestas de la sección 3, preparar los SVG y añadir el campo `wheel` a las fichas.
-3. **Publicar:** decidir el orden de publicación (recomendado: el orden del archivo) y redactar el texto de cada publicación con el nombre del modelo.
+2. **Publicar:** decidir el orden de publicación (recomendado: el orden del archivo) y redactar el texto de cada publicación con el nombre del modelo.
