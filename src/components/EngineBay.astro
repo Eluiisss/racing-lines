@@ -341,18 +341,21 @@ const { width, height } = svgSize(engine);
     position: absolute;
     top: 50%;
     left: 0;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, 65px);
     transform: translate(-50%, -50%);
     border: 1px solid var(--ink);
     background: var(--paper);
     font-size: var(--step--1);
     font-weight: 600;
     letter-spacing: 0.08em;
+    text-align: center;
     text-transform: uppercase;
     white-space: nowrap;
   }
   .bay__tab span {
     padding: 4px 8px;
+    border-right: 1px solid #2C2C2C;
   }
   .bay__tab span + span {
     background: var(--ink);
