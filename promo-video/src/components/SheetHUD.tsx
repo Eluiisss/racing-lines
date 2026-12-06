@@ -5,29 +5,49 @@ import { COLD_OPEN, FPS, SCENES, SCENE_ORDER } from "../timeline";
 import { ramp, EASE } from "../lib/ease";
 import { CornerTicks, FrameSvg, SvgText } from "./Primitives";
 
+export type SheetSection = { from: number; durationInFrames: number; sheet: string };
+
+export type SheetHUDProps = {
+  opacity?: number;
+  /** Sheet sections (default: the brand reel's SCENES). */
+  sections?: SheetSection[];
+  /** Draw the border/ticks/labels in over the first frames (default true). False = present from frame 0 (loops). */
+  animateIn?: boolean;
+  /** Replaces the timecode (top right). A fixed string keeps a looping video seamless. */
+  topRight?: string;
+  /** Replaces "Sheet 0N / 0M" (bottom left). */
+  bottomLeft?: string;
+  /** Replaces "Scale 1 : 10 · mm" (bottom right). */
+  bottomRight?: string;
+  /** Frame size the sheet border fits (default: the 1080×1920 video), e.g. a 1080×1350 cut. */
+  size?: { width: number; height: number };
+};
+
 /**
  * Persistent drawing-sheet frame: inset border, corner registration ticks and a sparse title
  * block (sheet name, timecode, sheet number, scale) in #666666. Reads the ABSOLUTE frame, so
  * render it at the top level of the main composition, outside any scene <Sequence>.
+ * Defaults reproduce the brand reel; the per-car reel passes its own sections and fixed labels.
  */
-export const SheetHUD: React.FC<{ opacity?: number }> = ({ opacity = 1 }) => {
+export const SheetHUD: React.FC<SheetHUDProps> = ({ opacity = 1, sections, animateIn = true, topRight, bottomLeft, bottomRight, size }) => {
   const frame = useCurrentFrame();
-  const { width: W, height: H } = VIDEO;
+  const { width: W, height: H } = size ?? VIDEO;
   const x0 = SHEET_INSET;
   const y0 = SHEET_INSET;
   const w = W - SHEET_INSET * 2;
   const h = H - SHEET_INSET * 2;
 
+  const list: SheetSection[] = sections ?? SCENE_ORDER.map((k) => SCENES[k]);
   const sceneIndex = Math.max(
     0,
-    SCENE_ORDER.findIndex((k) => frame >= SCENES[k].from && frame < SCENES[k].from + SCENES[k].durationInFrames),
+    list.findIndex((s) => frame >= s.from && frame < s.from + s.durationInFrames),
   );
-  const scene = SCENES[SCENE_ORDER[sceneIndex]];
-  const sinceCut = frame - scene.from;
+  const scene = list[sceneIndex];
+  const sinceCut = animateIn ? frame - scene.from : Infinity;
 
-  const ticks = ramp(frame, COLD_OPEN.cornerTicks[0], COLD_OPEN.cornerTicks[1], EASE.out);
-  const border = ramp(frame, 4, 22, EASE.out);
-  const text = ramp(frame, 8, 20);
+  const ticks = animateIn ? ramp(frame, COLD_OPEN.cornerTicks[0], COLD_OPEN.cornerTicks[1], EASE.out) : 1;
+  const border = animateIn ? ramp(frame, 4, 22, EASE.out) : 1;
+  const text = animateIn ? ramp(frame, 8, 20) : 1;
 
   const totalSeconds = frame / FPS;
   const ss = Math.floor(totalSeconds);
@@ -61,13 +81,13 @@ export const SheetHUD: React.FC<{ opacity?: number }> = ({ opacity = 1 }) => {
               {scene.sheet}
             </SvgText>
             <SvgText x={x0 + w - 24} y={y0 + 46} size={TYPE.micro} anchor="end" opacity={OPACITY.strong}>
-              {timecode}
+              {topRight ?? timecode}
             </SvgText>
             <SvgText x={x0 + 24} y={y0 + h - 30} size={TYPE.micro} opacity={OPACITY.strong}>
-              {`Sheet ${String(sceneIndex + 1).padStart(2, "0")} / ${String(SCENE_ORDER.length).padStart(2, "0")}`}
+              {bottomLeft ?? `Sheet ${String(sceneIndex + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`}
             </SvgText>
             <SvgText x={x0 + w - 24} y={y0 + h - 30} size={TYPE.micro} anchor="end" opacity={OPACITY.strong}>
-              Scale 1 : 10 · mm
+              {bottomRight ?? "Scale 1 : 10 · mm"}
             </SvgText>
           </g>
         ) : null}

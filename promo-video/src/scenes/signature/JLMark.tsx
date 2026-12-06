@@ -2,7 +2,17 @@ import React, { useMemo } from "react";
 import { COLOR } from "../../theme";
 import { EASE, clamp01, lerp, ramp } from "../../lib/ease";
 import { useDrawing } from "../../lib/drawing";
-import { HATCH_DRAW, HATCH_FILL, HATCH_SWEEP, LOGO, LOGO_BOX, LOGO_SCALE, OUTLINE_SETTLE, PENS, PEN_FADE } from "./layout";
+import {
+  HATCH_DRAW,
+  HATCH_FILL,
+  HATCH_SWEEP,
+  LOGO,
+  LOGO_BOX as BRAND_BOX,
+  LOGO_SCALE as BRAND_SCALE,
+  OUTLINE_SETTLE,
+  PENS,
+  PEN_FADE,
+} from "./layout";
 
 /**
  * The JL signature (assets/svg/jl-logo.svg: 4 closed outlines in signature order).
@@ -26,8 +36,41 @@ const HATCH_LINE_PX = 1.25;
 const K_MIN = 58;
 const K_MAX = 476;
 
-export const JLMark: React.FC<{ frame: number }> = ({ frame: f }) => {
+/** Frame windows of the signature (the brand reel's defaults live in ./layout). */
+export type JLMarkTiming = {
+  pens: [number, number][];
+  penFade: readonly number[];
+  hatchSweep: [number, number];
+  hatchDraw: number;
+  hatchFill: [number, number];
+  outlineSettle: [number, number];
+};
+
+export const BRAND_JL_TIMING: JLMarkTiming = {
+  pens: PENS,
+  penFade: PEN_FADE,
+  hatchSweep: HATCH_SWEEP,
+  hatchDraw: HATCH_DRAW,
+  hatchFill: HATCH_FILL,
+  outlineSettle: OUTLINE_SETTLE,
+};
+
+/** Where the mark sits: top-left of its box in frame px and px per viewBox unit. */
+export type JLMarkPlacement = { x: number; y: number; scale: number };
+
+export const JLMark: React.FC<{
+  frame: number;
+  /** Retimed windows for another scene length (default: the brand reel's scene 4). */
+  timing?: JLMarkTiming;
+  /** Position/size (default: centred, 640 px wide). */
+  placement?: JLMarkPlacement;
+  /** Unique clip-path id when several marks can be on screen. */
+  clipId?: string;
+}> = ({ frame: f, timing = BRAND_JL_TIMING, placement, clipId = "sig-jl-clip" }) => {
   const drawing = useDrawing("svg/jl-logo.svg");
+  const { pens: PENS, penFade: PEN_FADE, hatchSweep: HATCH_SWEEP, hatchDraw: HATCH_DRAW, hatchFill: HATCH_FILL, outlineSettle: OUTLINE_SETTLE } = timing;
+  const LOGO_SCALE = placement?.scale ?? BRAND_SCALE;
+  const LOGO_BOX = placement ?? { x: BRAND_BOX.x, y: BRAND_BOX.y };
 
   const hatch = useMemo(() => {
     const pitch = (HATCH_PITCH_PX / LOGO_SCALE) * Math.SQRT2;
@@ -38,7 +81,7 @@ export const JLMark: React.FC<{ frame: number }> = ({ frame: f }) => {
       lines.push({ k, d: `M${k - ext + 6} ${ext - 6}L${k + 6} ${-6}`, len: ext * Math.SQRT2 });
     }
     return lines;
-  }, []);
+  }, [LOGO_SCALE]);
 
   if (!drawing || f < PENS[0][0]) {
     return null;
@@ -50,7 +93,6 @@ export const JLMark: React.FC<{ frame: number }> = ({ frame: f }) => {
   const fillDone = f >= HATCH_FILL[1];
   const thick = ramp(f, HATCH_FILL[0], HATCH_FILL[1], EASE.linear);
   const hatchWidth = lerp(HATCH_LINE_PX * unit, (HATCH_PITCH_PX * unit) * 1.2, thick);
-  const clipId = "sig-jl-clip";
 
   return (
     <g transform={`translate(${LOGO_BOX.x} ${LOGO_BOX.y}) scale(${LOGO_SCALE})`}>

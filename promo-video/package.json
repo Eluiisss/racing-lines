@@ -15,7 +15,8 @@
     "@remotion/transitions": "4.0.547",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.547"
+    "remotion": "4.0.547",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.547",
@@ -35,6 +36,8 @@
     "assets": "node scripts/prepare-svgs.mjs",
     "audio": "node audio/synth.mjs",
     "render": "remotion render RacingLinesPromo output/racing-lines-promo.mp4",
+    "covers": "node scripts/render-ig-covers.mjs",
+    "car-reels": "node scripts/render-car-reels.mjs",
     "contact-sheet": "node scripts/contact-sheet.mjs",
     "palette-audit": "node scripts/palette-audit.mjs",
     "upgrade": "remotion upgrade",

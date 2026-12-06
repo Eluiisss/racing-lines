@@ -1,1082 +1,1588 @@
 [
-  {
-    "file": "jl-logo.svg",
-    "source": "src/assets/jl-logo.svg",
-    "viewBox": [
-      0,
-      0,
-      389,
-      161
+ {
+  "file": "jl-logo.svg",
+  "source": "src/assets/jl-logo.svg",
+  "viewBox": [
+   0,
+   0,
+   389,
+   161
+  ],
+  "tiers": {
+   "1": 0,
+   "2": 0,
+   "3": 4
+  },
+  "inkCount": 4,
+  "massCount": 4,
+  "totalLen": 3094.712178316503,
+  "size": 5973,
+  "logoPaths": [
+   {
+    "name": "J hook",
+    "bbox": [
+     0.13,
+     14.13,
+     201.5,
+     137
     ],
-    "tiers": {
-      "1": 0,
-      "2": 0,
-      "3": 4
-    },
-    "inkCount": 4,
-    "massCount": 4,
-    "totalLen": 3094.712178316503,
-    "size": 5973,
-    "logoPaths": [
-      {
-        "name": "J hook",
-        "bbox": [
-          0.13,
-          14.13,
-          201.5,
-          137
-        ],
-        "len": 659.51
-      },
-      {
-        "name": "J stem + top swoosh",
-        "bbox": [
-          31.43,
-          0.13,
-          356.78,
-          139
-        ],
-        "len": 1111.36
-      },
-      {
-        "name": "outer L",
-        "bbox": [
-          161.63,
-          13.63,
-          196.5,
-          146.5
-        ],
-        "len": 824.93
-      },
-      {
-        "name": "inner L",
-        "bbox": [
-          194.13,
-          29.13,
-          129.13,
-          120.5
-        ],
-        "len": 498.92
-      }
+    "len": 659.51
+   },
+   {
+    "name": "J stem + top swoosh",
+    "bbox": [
+     31.43,
+     0.13,
+     356.78,
+     139
+    ],
+    "len": 1111.36
+   },
+   {
+    "name": "outer L",
+    "bbox": [
+     161.63,
+     13.63,
+     196.5,
+     146.5
+    ],
+    "len": 824.93
+   },
+   {
+    "name": "inner L",
+    "bbox": [
+     194.13,
+     29.13,
+     129.13,
+     120.5
+    ],
+    "len": 498.92
+   }
+  ]
+ },
+ {
+  "file": "cars/beetle-front.svg",
+  "source": "public/drawings/volkswagen-beetle/volkswagen-beetle-front.svg",
+  "viewBox": [
+   -25.33,
+   -25.33,
+   1330.16,
+   958.29
+  ],
+  "tiers": {
+   "1": 40,
+   "2": 93,
+   "3": 24
+  },
+  "inkCount": 157,
+  "massCount": 29,
+  "totalLen": 27355.091967062403,
+  "size": 56510,
+  "slivers": 1,
+  "capped": 0,
+  "extremes": {
+   "bbox": [
+    0.25,
+    0.25,
+    1279,
+    907.13
+   ],
+   "left": {
+    "point": [
+     0.25,
+     589.64
+    ],
+    "spans": [
+     [
+      529.17,
+      650.1
+     ]
     ]
-  },
-  {
-    "file": "cars/beetle-front.svg",
-    "source": "public/drawings/volkswagen-beetle/volkswagen-beetle-front.svg",
-    "viewBox": [
-      -25.33,
-      -25.33,
-      1330.16,
-      958.29
+   },
+   "right": {
+    "point": [
+     1279.25,
+     589.64
     ],
-    "tiers": {
-      "1": 40,
-      "2": 93,
-      "3": 24
-    },
-    "inkCount": 157,
-    "massCount": 29,
-    "totalLen": 27355.091967062403,
-    "size": 56510,
-    "slivers": 1,
-    "capped": 0,
-    "extremes": {
-      "bbox": [
-        0.25,
-        0.25,
-        1279,
-        907.13
-      ],
-      "left": {
-        "point": [
-          0.25,
-          589.64
-        ],
-        "spans": [
-          [
-            529.17,
-            650.1
-          ]
-        ]
-      },
-      "right": {
-        "point": [
-          1279.25,
-          589.64
-        ],
-        "spans": [
-          [
-            529.17,
-            650.1
-          ]
-        ]
-      },
-      "top": {
-        "point": [
-          639.75,
-          0.25
-        ],
-        "spans": [
-          [
-            619.51,
-            659.99
-          ]
-        ]
-      },
-      "bottom": {
-        "point": [
-          131.43,
-          907.38
-        ],
-        "spans": [
-          [
-            78.35,
-            184.51
-          ],
-          [
-            1094.99,
-            1201.15
-          ]
-        ]
-      }
-    }
-  },
-  {
-    "file": "cars/beetle-side.svg",
-    "source": "public/drawings/volkswagen-beetle/volkswagen-beetle.svg",
-    "viewBox": [
-      -37.29,
-      -37.16,
-      1945.19,
-      789.32
-    ],
-    "tiers": {
-      "1": 74,
-      "2": 108,
-      "3": 32
-    },
-    "inkCount": 214,
-    "massCount": 16,
-    "totalLen": 38749.11382625176,
-    "size": 116834,
-    "slivers": 8,
-    "capped": 0,
-    "extremes": {
-      "bbox": [
-        0.25,
-        0.25,
-        1870.24,
-        714.5
-      ],
-      "left": {
-        "point": [
-          0.25,
-          539.46
-        ],
-        "spans": [
-          [
-            531.35,
-            547.57
-          ]
-        ]
-      },
-      "right": {
-        "point": [
-          1870.49,
-          561.51
-        ],
-        "spans": [
-          [
-            558.35,
-            564.68
-          ]
-        ]
-      },
-      "top": {
-        "point": [
-          1088.26,
-          0.25
-        ],
-        "spans": [
-          [
-            1053.08,
-            1123.44
-          ]
-        ]
-      },
-      "bottom": {
-        "point": [
-          1557.25,
-          714.75
-        ],
-        "spans": [
-          [
-            220.42,
-            245.77
-          ],
-          [
-            1544.43,
-            1570.07
-          ]
-        ]
-      }
-    },
-    "wheels": [
-      {
-        "position": "front",
-        "hub": [
-          235.62,
-          542.88
-        ],
-        "hubR": 11.88,
-        "hubFrom": "hub cap",
-        "face": {
-          "cx": 233.1,
-          "cy": 542.88,
-          "r": 170.36
-        },
-        "faceRings": [
-          156.96,
-          124.35,
-          121.07,
-          111.72
-        ],
-        "tyre": {
-          "cx": 262.25,
-          "cy": 532.75,
-          "rx": 173.5,
-          "ry": 171.5
-        },
-        "ground": 704.25
-      },
-      {
-        "position": "rear",
-        "hub": [
-          1554.75,
-          544.75
-        ],
-        "hubR": 11.75,
-        "hubFrom": "hub cap",
-        "face": {
-          "cx": 1557.25,
-          "cy": 544.75,
-          "r": 168.5
-        },
-        "faceRings": [
-          155.25,
-          123,
-          119.75,
-          110.5
-        ],
-        "tyre": {
-          "cx": 1530.75,
-          "cy": 534.75,
-          "rx": 169,
-          "ry": 169.5
-        },
-        "ground": 704.25
-      }
+    "spans": [
+     [
+      529.17,
+      650.1
+     ]
     ]
-  },
-  {
-    "file": "cars/ae86-side.svg",
-    "source": "public/drawings/toyota-a86-trueno/toyota-a86-trueno.svg",
-    "viewBox": [
-      -36.91,
-      -36.91,
-      1927.12,
-      649.12
+   },
+   "top": {
+    "point": [
+     639.75,
+     0.25
     ],
-    "tiers": {
-      "1": 155,
-      "2": 222,
-      "3": 67
-    },
-    "inkCount": 444,
-    "massCount": 36,
-    "totalLen": 49133.20838257787,
-    "size": 184164,
-    "slivers": 22,
-    "capped": 0,
-    "extremes": {
-      "bbox": [
-        0.15,
-        0.15,
-        1853,
-        575
-      ],
-      "left": {
-        "point": [
-          0.15,
-          368.05
-        ],
-        "spans": [
-          [
-            349.15,
-            386.96
-          ]
-        ]
-      },
-      "right": {
-        "point": [
-          1853.15,
-          336.14
-        ],
-        "spans": [
-          [
-            330.13,
-            342.15
-          ]
-        ]
-      },
-      "top": {
-        "point": [
-          1109.69,
-          0.15
-        ],
-        "spans": [
-          [
-            1071.35,
-            1148.03
-          ]
-        ]
-      },
-      "bottom": {
-        "point": [
-          321.7,
-          575.15
-        ],
-        "spans": [
-          [
-            304.91,
-            338.5
-          ],
-          [
-            1424.8,
-            1458.39
-          ]
-        ]
-      }
-    },
-    "wheels": [
-      {
-        "position": "front",
-        "hub": [
-          321.65,
-          443.65
-        ],
-        "hubR": 68.25,
-        "hubFrom": "innermost wheel disc",
-        "face": {
-          "cx": 316.15,
-          "cy": 443.65,
-          "r": 131.75
-        },
-        "faceRings": [
-          123.5,
-          91.75,
-          89.75,
-          86.75
-        ],
-        "tyre": {
-          "cx": 326.65,
-          "cy": 441.65,
-          "rx": 142.5,
-          "ry": 133.5
-        },
-        "ground": 575.15
-      },
-      {
-        "position": "rear",
-        "hub": [
-          1441.65,
-          443.65
-        ],
-        "hubR": 68.25,
-        "hubFrom": "innermost wheel disc",
-        "face": {
-          "cx": 1447.15,
-          "cy": 443.65,
-          "r": 131.75
-        },
-        "faceRings": [
-          123.5,
-          91.75,
-          89.75,
-          86.75
-        ],
-        "tyre": {
-          "cx": 1436.65,
-          "cy": 441.65,
-          "rx": 142.5,
-          "ry": 133.5
-        },
-        "ground": 575.15
-      }
+    "spans": [
+     [
+      619.51,
+      659.99
+     ]
     ]
-  },
-  {
-    "file": "cars/p207-side.svg",
-    "source": "public/drawings/peugeot-207-super-2000/peugeot-207-super-2000.svg",
-    "viewBox": [
-      -36.73,
-      -36.73,
-      1922.96,
-      730.96
+   },
+   "bottom": {
+    "point": [
+     131.43,
+     907.38
     ],
-    "tiers": {
-      "1": 244,
-      "2": 351,
-      "3": 105
-    },
-    "inkCount": 700,
-    "massCount": 78,
-    "totalLen": 49510.31977026135,
-    "size": 274110,
-    "slivers": 70,
-    "capped": 17,
-    "extremes": {
-      "bbox": [
-        0.25,
-        0.25,
-        1849,
-        657
-      ],
-      "left": {
-        "point": [
-          0.25,
-          563.82
-        ],
-        "spans": [
-          [
-            544.32,
-            583.32
-          ]
-        ]
-      },
-      "right": {
-        "point": [
-          1849.25,
-          521.17
-        ],
-        "spans": [
-          [
-            517.3,
-            525.03
-          ]
-        ]
-      },
-      "top": {
-        "point": [
-          1066.7,
-          0.25
-        ],
-        "spans": [
-          [
-            993.62,
-            1139.77
-          ]
-        ]
-      },
-      "bottom": {
-        "point": [
-          1596.37,
-          657.25
-        ],
-        "spans": [
-          [
-            261.44,
-            288.1
-          ],
-          [
-            1583.04,
-            1609.7
-          ]
-        ]
-      }
-    },
-    "wheels": [
-      {
-        "position": "front",
-        "hub": [
-          270.5,
-          499.99
-        ],
-        "hubR": 20.06,
-        "hubFrom": "hub cap",
-        "face": {
-          "cx": 264.7,
-          "cy": 499.99,
-          "r": 156.48
-        },
-        "faceRings": [
-          121.12
-        ],
-        "tyre": {
-          "cx": 275.25,
-          "cy": 494.19,
-          "rx": 171.55,
-          "ry": 163.06
-        },
-        "ground": 657.25
-      },
-      {
-        "position": "rear",
-        "hub": [
-          1600.64,
-          499.99
-        ],
-        "hubR": 20.06,
-        "hubFrom": "hub cap",
-        "face": {
-          "cx": 1606.45,
-          "cy": 499.99,
-          "r": 156.48
-        },
-        "faceRings": [
-          121.12
-        ],
-        "tyre": {
-          "cx": 1595.89,
-          "cy": 494.19,
-          "rx": 171.55,
-          "ry": 163.06
-        },
-        "ground": 657.25
-      }
+    "spans": [
+     [
+      78.35,
+      184.51
+     ],
+     [
+      1094.99,
+      1201.15
+     ]
     ]
-  },
-  {
-    "file": "cars/fordgt-side.svg",
-    "source": "public/drawings/ford-gt/ford-gt.svg",
-    "viewBox": [
-      -37.47,
-      -37.47,
-      1955.19,
-      523.2
-    ],
-    "tiers": {
-      "1": 180,
-      "2": 259,
-      "3": 77
-    },
-    "inkCount": 516,
-    "massCount": 79,
-    "totalLen": 38078.620772136834,
-    "size": 234256,
-    "slivers": 54,
-    "capped": 0,
-    "extremes": {
-      "bbox": [
-        0.13,
-        0.13,
-        1879.99,
-        448
-      ],
-      "left": {
-        "point": [
-          0.13,
-          236.6
-        ],
-        "spans": [
-          [
-            235.78,
-            237.42
-          ]
-        ]
-      },
-      "right": {
-        "point": [
-          1880.12,
-          226.98
-        ],
-        "spans": [
-          [
-            225.59,
-            228.36
-          ]
-        ]
-      },
-      "top": {
-        "point": [
-          942.05,
-          0.13
-        ],
-        "spans": [
-          [
-            914,
-            970.1
-          ]
-        ]
-      },
-      "bottom": {
-        "point": [
-          332.64,
-          448.13
-        ],
-        "spans": [
-          [
-            319.8,
-            345.48
-          ],
-          [
-            1543.79,
-            1569.45
-          ]
-        ]
-      }
-    },
-    "wheels": [
-      {
-        "position": "front",
-        "hub": [
-          342.13,
-          289.13
-        ],
-        "hubR": 12.75,
-        "hubFrom": "hub cap",
-        "face": {
-          "cx": 318.13,
-          "cy": 290.63,
-          "r": 125.25
-        },
-        "faceRings": [],
-        "tyre": {
-          "cx": 332.63,
-          "cy": 288.13,
-          "rx": 168,
-          "ry": 160
-        },
-        "ground": 448.13
-      },
-      {
-        "position": "rear",
-        "hub": [
-          1547.13,
-          289.13
-        ],
-        "hubR": 12.75,
-        "hubFrom": "hub cap",
-        "face": {
-          "cx": 1571.12,
-          "cy": 290.63,
-          "r": 125.25
-        },
-        "faceRings": [],
-        "tyre": {
-          "cx": 1556.62,
-          "cy": 288.13,
-          "rx": 168,
-          "ry": 160
-        },
-        "ground": 448.13
-      }
-    ]
-  },
-  {
-    "file": "cars/fordgt-v6-cover.svg",
-    "source": "public/drawings/ford-gt/v6-engine.svg",
-    "viewBox": [
-      -38.53,
-      -38.53,
-      1996.93,
-      1157.11
-    ],
-    "tiers": {
-      "1": 244,
-      "2": 351,
-      "3": 105
-    },
-    "inkCount": 700,
-    "massCount": 72,
-    "totalLen": 91129.40480988559,
-    "size": 258567,
-    "slivers": 81,
-    "capped": 141,
-    "extremes": {
-      "bbox": [
-        0,
-        0,
-        1920,
-        1080
-      ],
-      "left": {
-        "point": [
-          0,
-          813.43
-        ],
-        "spans": [
-          [
-            812.86,
-            814
-          ],
-          [
-            827.37,
-            828.5
-          ]
-        ]
-      },
-      "right": {
-        "point": [
-          1920,
-          813.43
-        ],
-        "spans": [
-          [
-            812.86,
-            814
-          ],
-          [
-            827.37,
-            828.5
-          ]
-        ]
-      },
-      "top": {
-        "point": [
-          496.75,
-          0
-        ],
-        "spans": [
-          [
-            494.5,
-            499
-          ],
-          [
-            1421,
-            1425.5
-          ]
-        ]
-      },
-      "bottom": {
-        "point": [
-          122,
-          1080
-        ],
-        "spans": [
-          [
-            122,
-            122
-          ]
-        ]
-      }
-    },
-    "clippedToCanvas": [
-      0,
-      0,
-      1920,
-      1080
-    ],
-    "engineBlock": [
-      609,
-      258,
-      701.85,
-      384.5
-    ]
-  },
-  {
-    "file": "cars/fordgt-v6-internals.svg",
-    "source": "public/drawings/ford-gt/v6-engine-no-cover.svg",
-    "viewBox": [
-      -38.53,
-      -38.53,
-      1996.93,
-      1157.11
-    ],
-    "tiers": {
-      "1": 166,
-      "2": 239,
-      "3": 71
-    },
-    "inkCount": 476,
-    "massCount": 33,
-    "totalLen": 30630.79251696839,
-    "size": 147093,
-    "slivers": 44,
-    "capped": 0,
-    "extremes": {
-      "bbox": [
-        566,
-        154.5,
-        744.85,
-        835.5
-      ],
-      "left": {
-        "point": [
-          566,
-          277.92
-        ],
-        "spans": [
-          [
-            277.5,
-            278.34
-          ]
-        ]
-      },
-      "right": {
-        "point": [
-          1310.85,
-          576.92
-        ],
-        "spans": [
-          [
-            568.48,
-            585.37
-          ]
-        ]
-      },
-      "top": {
-        "point": [
-          593.76,
-          154.5
-        ],
-        "spans": [
-          [
-            593.76,
-            593.76
-          ]
-        ]
-      },
-      "bottom": {
-        "point": [
-          832,
-          990
-        ],
-        "spans": [
-          [
-            832,
-            832
-          ]
-        ]
-      }
-    },
-    "clippedToCanvas": [
-      0,
-      0,
-      1920,
-      1080
-    ],
-    "engineBlock": [
-      609,
-      258,
-      701.85,
-      384.5
-    ]
-  },
-  {
-    "file": "cars/valkyrie-side.svg",
-    "source": "public/drawings/aston-martin-valkyrie/aston-martin-valkyrie.svg",
-    "viewBox": [
-      -37.73,
-      -37.73,
-      1974.79,
-      444.8
-    ],
-    "tiers": {
-      "1": 84,
-      "2": 121,
-      "3": 36
-    },
-    "inkCount": 241,
-    "massCount": 27,
-    "totalLen": 26916.60274424998,
-    "size": 98917,
-    "slivers": 25,
-    "capped": 0,
-    "extremes": {
-      "bbox": [
-        0.25,
-        0.25,
-        1898.83,
-        368.84
-      ],
-      "left": {
-        "point": [
-          0.25,
-          328.52
-        ],
-        "spans": [
-          [
-            325.87,
-            331.17
-          ]
-        ]
-      },
-      "right": {
-        "point": [
-          1899.08,
-          138.28
-        ],
-        "spans": [
-          [
-            138.09,
-            138.48
-          ]
-        ]
-      },
-      "top": {
-        "point": [
-          1020.06,
-          0.25
-        ],
-        "spans": [
-          [
-            1012.25,
-            1027.88
-          ]
-        ]
-      },
-      "bottom": {
-        "point": [
-          1579.99,
-          369.09
-        ],
-        "spans": [
-          [
-            367.58,
-            406.16
-          ],
-          [
-            1558.05,
-            1601.92
-          ]
-        ]
-      }
-    },
-    "wheels": [
-      {
-        "position": "front",
-        "hub": [
-          378.25,
-          240.59
-        ],
-        "hubR": 8.25,
-        "hubFrom": "hub cap",
-        "face": {
-          "cx": 378.75,
-          "cy": 240.09,
-          "r": 129
-        },
-        "faceRings": [
-          94.5
-        ],
-        "tyre": {
-          "cx": 394.25,
-          "cy": 236.09,
-          "rx": 144.5,
-          "ry": 133
-        },
-        "ground": 369.09
-      },
-      {
-        "position": "rear",
-        "hub": [
-          1591.25,
-          239.59
-        ],
-        "hubR": 8.25,
-        "hubFrom": "hub cap",
-        "face": {
-          "cx": 1590.75,
-          "cy": 240.09,
-          "r": 129
-        },
-        "faceRings": [
-          94.5
-        ],
-        "tyre": {
-          "cx": 1570.75,
-          "cy": 234.09,
-          "rx": 149,
-          "ry": 135
-        },
-        "ground": 369.09
-      }
-    ]
-  },
-  {
-    "file": "cars/valkyrie-front.svg",
-    "source": "public/drawings/aston-martin-valkyrie/aston-martin-valkyrie-front.svg",
-    "viewBox": [
-      -31.88,
-      -31.88,
-      1670.76,
-      591.85
-    ],
-    "tiers": {
-      "1": 180,
-      "2": 259,
-      "3": 78
-    },
-    "inkCount": 517,
-    "massCount": 10,
-    "totalLen": 36237.924371539375,
-    "size": 175191,
-    "slivers": 47,
-    "capped": 0,
-    "extremes": {
-      "bbox": [
-        0.25,
-        0.25,
-        1606.5,
-        527.59
-      ],
-      "left": {
-        "point": [
-          0.25,
-          465.01
-        ],
-        "spans": [
-          [
-            458.99,
-            471.04
-          ]
-        ]
-      },
-      "right": {
-        "point": [
-          1606.75,
-          465.01
-        ],
-        "spans": [
-          [
-            458.99,
-            471.04
-          ]
-        ]
-      },
-      "top": {
-        "point": [
-          722.75,
-          0.25
-        ],
-        "spans": [
-          [
-            721.75,
-            723.75
-          ],
-          [
-            883.25,
-            885.25
-          ]
-        ]
-      },
-      "bottom": {
-        "point": [
-          1524.39,
-          527.84
-        ],
-        "spans": [
-          [
-            68.9,
-            96.32
-          ],
-          [
-            1510.68,
-            1538.1
-          ]
-        ]
-      }
-    }
+   }
   }
+ },
+ {
+  "file": "cars/beetle-side.svg",
+  "source": "public/drawings/volkswagen-beetle/volkswagen-beetle.svg",
+  "viewBox": [
+   -37.29,
+   -37.16,
+   1945.19,
+   789.32
+  ],
+  "tiers": {
+   "1": 74,
+   "2": 108,
+   "3": 32
+  },
+  "inkCount": 214,
+  "massCount": 16,
+  "totalLen": 38749.11382625176,
+  "size": 116834,
+  "slivers": 8,
+  "capped": 0,
+  "extremes": {
+   "bbox": [
+    0.25,
+    0.25,
+    1870.24,
+    714.5
+   ],
+   "left": {
+    "point": [
+     0.25,
+     539.46
+    ],
+    "spans": [
+     [
+      531.35,
+      547.57
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1870.49,
+     561.51
+    ],
+    "spans": [
+     [
+      558.35,
+      564.68
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     1088.26,
+     0.25
+    ],
+    "spans": [
+     [
+      1053.08,
+      1123.44
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     1557.25,
+     714.75
+    ],
+    "spans": [
+     [
+      220.42,
+      245.77
+     ],
+     [
+      1544.43,
+      1570.07
+     ]
+    ]
+   }
+  },
+  "wheels": [
+   {
+    "position": "front",
+    "hub": [
+     235.62,
+     542.88
+    ],
+    "hubR": 11.88,
+    "hubFrom": "hub cap",
+    "face": {
+     "cx": 233.1,
+     "cy": 542.88,
+     "r": 170.36
+    },
+    "faceRings": [
+     156.96,
+     124.35,
+     121.07,
+     111.72
+    ],
+    "tyre": {
+     "cx": 262.25,
+     "cy": 532.75,
+     "rx": 173.5,
+     "ry": 171.5
+    },
+    "ground": 704.25
+   },
+   {
+    "position": "rear",
+    "hub": [
+     1554.75,
+     544.75
+    ],
+    "hubR": 11.75,
+    "hubFrom": "hub cap",
+    "face": {
+     "cx": 1557.25,
+     "cy": 544.75,
+     "r": 168.5
+    },
+    "faceRings": [
+     155.25,
+     123,
+     119.75,
+     110.5
+    ],
+    "tyre": {
+     "cx": 1530.75,
+     "cy": 534.75,
+     "rx": 169,
+     "ry": 169.5
+    },
+    "ground": 704.25
+   }
+  ]
+ },
+ {
+  "file": "cars/ae86-side.svg",
+  "source": "public/drawings/toyota-a86-trueno/toyota-a86-trueno.svg",
+  "viewBox": [
+   -36.91,
+   -36.91,
+   1927.12,
+   649.12
+  ],
+  "tiers": {
+   "1": 155,
+   "2": 222,
+   "3": 67
+  },
+  "inkCount": 444,
+  "massCount": 36,
+  "totalLen": 49133.20838257787,
+  "size": 184164,
+  "slivers": 22,
+  "capped": 0,
+  "extremes": {
+   "bbox": [
+    0.15,
+    0.15,
+    1853,
+    575
+   ],
+   "left": {
+    "point": [
+     0.15,
+     368.05
+    ],
+    "spans": [
+     [
+      349.15,
+      386.96
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1853.15,
+     336.14
+    ],
+    "spans": [
+     [
+      330.13,
+      342.15
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     1109.69,
+     0.15
+    ],
+    "spans": [
+     [
+      1071.35,
+      1148.03
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     321.7,
+     575.15
+    ],
+    "spans": [
+     [
+      304.91,
+      338.5
+     ],
+     [
+      1424.8,
+      1458.39
+     ]
+    ]
+   }
+  },
+  "wheels": [
+   {
+    "position": "front",
+    "hub": [
+     321.65,
+     443.65
+    ],
+    "hubR": 68.25,
+    "hubFrom": "innermost wheel disc",
+    "face": {
+     "cx": 316.15,
+     "cy": 443.65,
+     "r": 131.75
+    },
+    "faceRings": [
+     123.5,
+     91.75,
+     89.75,
+     86.75
+    ],
+    "tyre": {
+     "cx": 326.65,
+     "cy": 441.65,
+     "rx": 142.5,
+     "ry": 133.5
+    },
+    "ground": 575.15
+   },
+   {
+    "position": "rear",
+    "hub": [
+     1441.65,
+     443.65
+    ],
+    "hubR": 68.25,
+    "hubFrom": "innermost wheel disc",
+    "face": {
+     "cx": 1447.15,
+     "cy": 443.65,
+     "r": 131.75
+    },
+    "faceRings": [
+     123.5,
+     91.75,
+     89.75,
+     86.75
+    ],
+    "tyre": {
+     "cx": 1436.65,
+     "cy": 441.65,
+     "rx": 142.5,
+     "ry": 133.5
+    },
+    "ground": 575.15
+   }
+  ]
+ },
+ {
+  "file": "cars/p207-side.svg",
+  "source": "public/drawings/peugeot-207-super-2000/peugeot-207-super-2000.svg",
+  "viewBox": [
+   -36.73,
+   -36.73,
+   1922.96,
+   730.96
+  ],
+  "tiers": {
+   "1": 244,
+   "2": 351,
+   "3": 105
+  },
+  "inkCount": 700,
+  "massCount": 78,
+  "totalLen": 49510.31977026135,
+  "size": 274110,
+  "slivers": 70,
+  "capped": 17,
+  "extremes": {
+   "bbox": [
+    0.25,
+    0.25,
+    1849,
+    657
+   ],
+   "left": {
+    "point": [
+     0.25,
+     563.82
+    ],
+    "spans": [
+     [
+      544.32,
+      583.32
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1849.25,
+     521.17
+    ],
+    "spans": [
+     [
+      517.3,
+      525.03
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     1066.7,
+     0.25
+    ],
+    "spans": [
+     [
+      993.62,
+      1139.77
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     1596.37,
+     657.25
+    ],
+    "spans": [
+     [
+      261.44,
+      288.1
+     ],
+     [
+      1583.04,
+      1609.7
+     ]
+    ]
+   }
+  },
+  "wheels": [
+   {
+    "position": "front",
+    "hub": [
+     270.5,
+     499.99
+    ],
+    "hubR": 20.06,
+    "hubFrom": "hub cap",
+    "face": {
+     "cx": 264.7,
+     "cy": 499.99,
+     "r": 156.48
+    },
+    "faceRings": [
+     121.12
+    ],
+    "tyre": {
+     "cx": 275.25,
+     "cy": 494.19,
+     "rx": 171.55,
+     "ry": 163.06
+    },
+    "ground": 657.25
+   },
+   {
+    "position": "rear",
+    "hub": [
+     1600.64,
+     499.99
+    ],
+    "hubR": 20.06,
+    "hubFrom": "hub cap",
+    "face": {
+     "cx": 1606.45,
+     "cy": 499.99,
+     "r": 156.48
+    },
+    "faceRings": [
+     121.12
+    ],
+    "tyre": {
+     "cx": 1595.89,
+     "cy": 494.19,
+     "rx": 171.55,
+     "ry": 163.06
+    },
+    "ground": 657.25
+   }
+  ]
+ },
+ {
+  "file": "cars/fordgt-side.svg",
+  "source": "public/drawings/ford-gt/ford-gt.svg",
+  "viewBox": [
+   -37.47,
+   -37.47,
+   1955.19,
+   523.2
+  ],
+  "tiers": {
+   "1": 180,
+   "2": 259,
+   "3": 77
+  },
+  "inkCount": 516,
+  "massCount": 79,
+  "totalLen": 38078.620772136834,
+  "size": 234256,
+  "slivers": 54,
+  "capped": 0,
+  "extremes": {
+   "bbox": [
+    0.13,
+    0.13,
+    1879.99,
+    448
+   ],
+   "left": {
+    "point": [
+     0.13,
+     236.6
+    ],
+    "spans": [
+     [
+      235.78,
+      237.42
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1880.12,
+     226.98
+    ],
+    "spans": [
+     [
+      225.59,
+      228.36
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     942.05,
+     0.13
+    ],
+    "spans": [
+     [
+      914,
+      970.1
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     332.64,
+     448.13
+    ],
+    "spans": [
+     [
+      319.8,
+      345.48
+     ],
+     [
+      1543.79,
+      1569.45
+     ]
+    ]
+   }
+  },
+  "wheels": [
+   {
+    "position": "front",
+    "hub": [
+     342.13,
+     289.13
+    ],
+    "hubR": 12.75,
+    "hubFrom": "hub cap",
+    "face": {
+     "cx": 318.13,
+     "cy": 290.63,
+     "r": 125.25
+    },
+    "faceRings": [],
+    "tyre": {
+     "cx": 332.63,
+     "cy": 288.13,
+     "rx": 168,
+     "ry": 160
+    },
+    "ground": 448.13
+   },
+   {
+    "position": "rear",
+    "hub": [
+     1547.13,
+     289.13
+    ],
+    "hubR": 12.75,
+    "hubFrom": "hub cap",
+    "face": {
+     "cx": 1571.12,
+     "cy": 290.63,
+     "r": 125.25
+    },
+    "faceRings": [],
+    "tyre": {
+     "cx": 1556.62,
+     "cy": 288.13,
+     "rx": 168,
+     "ry": 160
+    },
+    "ground": 448.13
+   }
+  ]
+ },
+ {
+  "file": "cars/fordgt-v6-cover.svg",
+  "source": "public/drawings/ford-gt/v6-engine.svg",
+  "viewBox": [
+   -38.53,
+   -38.53,
+   1996.93,
+   1157.11
+  ],
+  "tiers": {
+   "1": 244,
+   "2": 351,
+   "3": 105
+  },
+  "inkCount": 700,
+  "massCount": 72,
+  "totalLen": 91129.40480988559,
+  "size": 258567,
+  "slivers": 81,
+  "capped": 141,
+  "extremes": {
+   "bbox": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "left": {
+    "point": [
+     0,
+     813.43
+    ],
+    "spans": [
+     [
+      812.86,
+      814
+     ],
+     [
+      827.37,
+      828.5
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1920,
+     813.43
+    ],
+    "spans": [
+     [
+      812.86,
+      814
+     ],
+     [
+      827.37,
+      828.5
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     496.75,
+     0
+    ],
+    "spans": [
+     [
+      494.5,
+      499
+     ],
+     [
+      1421,
+      1425.5
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     122,
+     1080
+    ],
+    "spans": [
+     [
+      122,
+      122
+     ]
+    ]
+   }
+  },
+  "clippedToCanvas": [
+   0,
+   0,
+   1920,
+   1080
+  ],
+  "engineBlock": [
+   609,
+   258,
+   701.85,
+   384.5
+  ]
+ },
+ {
+  "file": "cars/fordgt-v6-internals.svg",
+  "source": "public/drawings/ford-gt/v6-engine-no-cover.svg",
+  "viewBox": [
+   -38.53,
+   -38.53,
+   1996.93,
+   1157.11
+  ],
+  "tiers": {
+   "1": 166,
+   "2": 239,
+   "3": 71
+  },
+  "inkCount": 476,
+  "massCount": 33,
+  "totalLen": 30630.79251696839,
+  "size": 147093,
+  "slivers": 44,
+  "capped": 0,
+  "extremes": {
+   "bbox": [
+    566,
+    154.5,
+    744.85,
+    835.5
+   ],
+   "left": {
+    "point": [
+     566,
+     277.92
+    ],
+    "spans": [
+     [
+      277.5,
+      278.34
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1310.85,
+     576.92
+    ],
+    "spans": [
+     [
+      568.48,
+      585.37
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     593.76,
+     154.5
+    ],
+    "spans": [
+     [
+      593.76,
+      593.76
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     832,
+     990
+    ],
+    "spans": [
+     [
+      832,
+      832
+     ]
+    ]
+   }
+  },
+  "clippedToCanvas": [
+   0,
+   0,
+   1920,
+   1080
+  ],
+  "engineBlock": [
+   609,
+   258,
+   701.85,
+   384.5
+  ]
+ },
+ {
+  "file": "cars/valkyrie-side.svg",
+  "source": "public/drawings/aston-martin-valkyrie/aston-martin-valkyrie.svg",
+  "viewBox": [
+   -35.75,
+   -35.75,
+   1871.83,
+   422
+  ],
+  "tiers": {
+   "1": 154,
+   "2": 221,
+   "3": 66
+  },
+  "inkCount": 441,
+  "massCount": 14,
+  "totalLen": 28981.231936126776,
+  "size": 181877,
+  "slivers": 90,
+  "capped": 0,
+  "extremes": {
+   "bbox": [
+    0.25,
+    0.25,
+    1799.83,
+    350
+   ],
+   "left": {
+    "point": [
+     0.25,
+     311.55
+    ],
+    "spans": [
+     [
+      308.87,
+      314.24
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1800.08,
+     131.24
+    ],
+    "spans": [
+     [
+      131.05,
+      131.44
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     967.13,
+     0.25
+    ],
+    "spans": [
+     [
+      959.49,
+      974.78
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     1497.79,
+     350.25
+    ],
+    "spans": [
+     [
+      348.51,
+      385.64
+     ],
+     [
+      1477.23,
+      1518.34
+     ]
+    ]
+   }
+  },
+  "wheels": [
+   {
+    "position": "front",
+    "hub": [
+     367.19,
+     227.35
+    ],
+    "hubR": 13.39,
+    "hubFrom": "hub cap",
+    "face": {
+     "cx": 359.02,
+     "cy": 227.84,
+     "r": 122.34
+    },
+    "faceRings": [
+     91.05
+    ],
+    "tyre": {
+     "cx": 373.71,
+     "cy": 224.04,
+     "rx": 136.97,
+     "ry": 126.21
+    },
+    "ground": 350.25
+   },
+   {
+    "position": "rear",
+    "hub": [
+     1500.61,
+     227.35
+    ],
+    "hubR": 13.39,
+    "hubFrom": "hub cap",
+    "face": {
+     "cx": 1507.83,
+     "cy": 227.84,
+     "r": 122.34
+    },
+    "faceRings": [
+     91.05
+    ],
+    "tyre": {
+     "cx": 1488.88,
+     "cy": 222.15,
+     "rx": 141.23,
+     "ry": 128.1
+    },
+    "ground": 350.25
+   }
+  ]
+ },
+ {
+  "file": "cars/valkyrie-front.svg",
+  "source": "public/drawings/aston-martin-valkyrie/aston-martin-valkyrie-front.svg",
+  "viewBox": [
+   -31.88,
+   -31.88,
+   1670.76,
+   591.85
+  ],
+  "tiers": {
+   "1": 180,
+   "2": 259,
+   "3": 78
+  },
+  "inkCount": 517,
+  "massCount": 10,
+  "totalLen": 36237.924371539375,
+  "size": 175191,
+  "slivers": 47,
+  "capped": 0,
+  "extremes": {
+   "bbox": [
+    0.25,
+    0.25,
+    1606.5,
+    527.59
+   ],
+   "left": {
+    "point": [
+     0.25,
+     465.01
+    ],
+    "spans": [
+     [
+      458.99,
+      471.04
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1606.75,
+     465.01
+    ],
+    "spans": [
+     [
+      458.99,
+      471.04
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     722.75,
+     0.25
+    ],
+    "spans": [
+     [
+      721.75,
+      723.75
+     ],
+     [
+      883.25,
+      885.25
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     1524.39,
+     527.84
+    ],
+    "spans": [
+     [
+      68.9,
+      96.32
+     ],
+     [
+      1510.68,
+      1538.1
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "file": "cars/beetle-rear.svg",
+  "source": "public/drawings/volkswagen-beetle/volkswagen-beetle-rear.svg",
+  "viewBox": [
+   -23.37,
+   -23.37,
+   1228.24,
+   947.37
+  ],
+  "tiers": {
+   "1": 148,
+   "2": 213,
+   "3": 64
+  },
+  "inkCount": 425,
+  "massCount": 65,
+  "totalLen": 29148.082985478544,
+  "size": 138846,
+  "slivers": 0,
+  "capped": 0,
+  "extremes": {
+   "bbox": [
+    0.25,
+    0.25,
+    1181,
+    900.13
+   ],
+   "left": {
+    "point": [
+     0.25,
+     674.27
+    ],
+    "spans": [
+     [
+      618.15,
+      730.39
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1181.25,
+     674.27
+    ],
+    "spans": [
+     [
+      618.15,
+      730.39
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     590.75,
+     0.25
+    ],
+    "spans": [
+     [
+      552.09,
+      629.41
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     140.93,
+     900.38
+    ],
+    "spans": [
+     [
+      96.12,
+      185.75
+     ],
+     [
+      995.75,
+      1085.38
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "file": "cars/p207-front.svg",
+  "source": "public/drawings/peugeot-207-super-2000/peugeot-207-super-2000-front.svg",
+  "viewBox": [
+   -29.77,
+   -29.77,
+   1561.04,
+   960.04
+  ],
+  "tiers": {
+   "1": 133,
+   "2": 192,
+   "3": 57
+  },
+  "inkCount": 382,
+  "massCount": 4,
+  "totalLen": 40710.508829696715,
+  "size": 100859,
+  "slivers": 15,
+  "capped": 0,
+  "extremes": {
+   "bbox": [
+    0.25,
+    0.25,
+    1501,
+    900
+   ],
+   "left": {
+    "point": [
+     0.25,
+     650.15
+    ],
+    "spans": [
+     [
+      505.06,
+      795.24
+     ],
+     [
+      800.76,
+      847.74
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1501.25,
+     650.15
+    ],
+    "spans": [
+     [
+      505.06,
+      795.24
+     ],
+     [
+      800.76,
+      847.74
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     750.75,
+     0.25
+    ],
+    "spans": [
+     [
+      701.21,
+      800.29
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     750.75,
+     900.25
+    ],
+    "spans": [
+     [
+      678.51,
+      822.99
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "file": "cars/p207-rear.svg",
+  "source": "public/drawings/peugeot-207-super-2000/peugeot-207-super-2000-rear.svg",
+  "viewBox": [
+   -24.79,
+   -24.79,
+   1295.84,
+   949.84
+  ],
+  "tiers": {
+   "1": 151,
+   "2": 218,
+   "3": 65
+  },
+  "inkCount": 434,
+  "massCount": 25,
+  "totalLen": 34603.438038424974,
+  "size": 129438,
+  "slivers": 5,
+  "capped": 0,
+  "extremes": {
+   "bbox": [
+    0.13,
+    0.13,
+    1246,
+    900
+   ],
+   "left": {
+    "point": [
+     0.13,
+     668.71
+    ],
+    "spans": [
+     [
+      605.71,
+      731.7
+     ],
+     [
+      760.57,
+      781.56
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1246.13,
+     668.71
+    ],
+    "spans": [
+     [
+      605.71,
+      731.7
+     ],
+     [
+      760.57,
+      781.81
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     623.13,
+     0.13
+    ],
+    "spans": [
+     [
+      554.1,
+      692.15
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     1107.37,
+     900.13
+    ],
+    "spans": [
+     [
+      83.6,
+      194.16
+     ],
+     [
+      1052.09,
+      1162.66
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "file": "cars/fordgt-front.svg",
+  "source": "public/drawings/ford-gt/ford-gt-front.svg",
+  "viewBox": [
+   -35.75,
+   -35.75,
+   1872,
+   879.16
+  ],
+  "tiers": {
+   "1": 175,
+   "2": 420,
+   "3": 105
+  },
+  "inkCount": 700,
+  "massCount": 535,
+  "totalLen": 63963.97649152751,
+  "size": 250811,
+  "slivers": 59,
+  "capped": 213,
+  "extremes": {
+   "bbox": [
+    0.25,
+    0.25,
+    1800,
+    807
+   ],
+   "left": {
+    "point": [
+     0.25,
+     391.69
+    ],
+    "spans": [
+     [
+      351.39,
+      431.99
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1800.25,
+     391.69
+    ],
+    "spans": [
+     [
+      351.39,
+      431.99
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     871.44,
+     0.25
+    ],
+    "spans": [
+     [
+      843.04,
+      899.84
+     ],
+     [
+      911.85,
+      957.11
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     900.25,
+     807.25
+    ],
+    "spans": [
+     [
+      732.9,
+      1067.6
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "file": "cars/fordgt-rear.svg",
+  "source": "public/drawings/ford-gt/ford-gt-rear.svg",
+  "viewBox": [
+   -35.88,
+   -35.87,
+   1872.01,
+   832
+  ],
+  "tiers": {
+   "1": 175,
+   "2": 420,
+   "3": 105
+  },
+  "inkCount": 700,
+  "massCount": 445,
+  "totalLen": 67788.70158971247,
+  "size": 263707,
+  "slivers": 51,
+  "capped": 141,
+  "extremes": {
+   "bbox": [
+    0.12,
+    0.13,
+    1800.01,
+    760
+   ],
+   "left": {
+    "point": [
+     0.12,
+     351.86
+    ],
+    "spans": [
+     [
+      325.38,
+      378.34
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1800.13,
+     351.86
+    ],
+    "spans": [
+     [
+      325.38,
+      378.34
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     786.18,
+     0.13
+    ],
+    "spans": [
+     [
+      692.3,
+      880.06
+     ],
+     [
+      920.19,
+      1107.95
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     222.63,
+     760.13
+    ],
+    "spans": [
+     [
+      130.14,
+      315.11
+     ],
+     [
+      1485.15,
+      1670.12
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "file": "cars/valkyrie-rear.svg",
+  "source": "public/drawings/aston-martin-valkyrie/aston-martin-valkyrie-rear.svg",
+  "viewBox": [
+   -35.36,
+   -35.74,
+   1871.34,
+   824.97
+  ],
+  "tiers": {
+   "1": 235,
+   "2": 338,
+   "3": 101
+  },
+  "inkCount": 674,
+  "massCount": 33,
+  "totalLen": 54557.24407562884,
+  "size": 234272,
+  "slivers": 40,
+  "capped": 0,
+  "extremes": {
+   "bbox": [
+    0.63,
+    0.25,
+    1799.36,
+    753
+   ],
+   "left": {
+    "point": [
+     0.63,
+     313.97
+    ],
+    "spans": [
+     [
+      313.27,
+      314.67
+     ]
+    ]
+   },
+   "right": {
+    "point": [
+     1799.99,
+     313.97
+    ],
+    "spans": [
+     [
+      313.27,
+      314.67
+     ]
+    ]
+   },
+   "top": {
+    "point": [
+     170.9,
+     0.25
+    ],
+    "spans": [
+     [
+      151,
+      190.8
+     ],
+     [
+      1609.83,
+      1649.62
+     ]
+    ]
+   },
+   "bottom": {
+    "point": [
+     1418.89,
+     753.25
+    ],
+    "spans": [
+     [
+      343.32,
+      420.14
+     ],
+     [
+      1380.48,
+      1457.31
+     ]
+    ]
+   }
+  }
+ }
 ]
