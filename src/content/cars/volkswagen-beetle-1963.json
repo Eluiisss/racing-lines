@@ -18,6 +18,11 @@
       "src": "/drawings/volkswagen-beetle/volkswagen-beetle-front.svg",
       "view": "front",
       "label": "Volkswagen Beetle (1963), front elevation"
+    },
+    {
+      "src": "/drawings/volkswagen-beetle/volkswagen-beetle-rear.svg",
+      "view": "front",
+      "label": "Volkswagen Beetle (1963), rear elevation"
     }
   ],
   "specifications": {
