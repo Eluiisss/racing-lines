@@ -13,6 +13,16 @@
       "src": "/drawings/toyota-a86-trueno/toyota-a86-trueno.svg",
       "view": "side",
       "label": "Toyota Sprinter Trueno AE86, side elevation"
+    },
+    {
+      "src": "/drawings/toyota-a86-trueno/toyota-a86-trueno-front.svg",
+      "view": "front",
+      "label": "Toyota Sprinter Trueno AE86, front elevation"
+    },
+    {
+      "src": "/drawings/toyota-a86-trueno/toyota-a86-trueno-rear.svg",
+      "view": "rear",
+      "label": "Toyota Sprinter Trueno AE86, rear elevation"
     }
   ],
   "specifications": {
