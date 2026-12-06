@@ -33,7 +33,7 @@ const crossfade = () => (
  * the scenes (one continuous sheet); only scene content crossfades. No audio (edited elsewhere).
  * The 4:5 web version is a centred crop of this master (scripts/render-car-reels.mjs).
  */
-export const CarReel: React.FC<CarReelProps> = ({ data, format = "9x16" }) => {
+export const CarReel: React.FC<CarReelProps> = ({ data, format = "9x16", cover = false }) => {
   if (!data) {
     // Only before calculateMetadata has run.
     return <AbsoluteFill style={{ backgroundColor: COLOR.paper }} />;
@@ -50,7 +50,7 @@ export const CarReel: React.FC<CarReelProps> = ({ data, format = "9x16" }) => {
         </TransitionSeries.Sequence>
         {crossfade()}
         <TransitionSeries.Sequence name="2 · Year" durationInFrames={SCENE.year.durationInFrames} premountFor={30}>
-          <YearScene data={data} />
+          <YearScene data={data} rail={cover} />
         </TransitionSeries.Sequence>
         {crossfade()}
         <TransitionSeries.Sequence name="3 · Elevation + commit" durationInFrames={SCENE.elevation.durationInFrames} premountFor={30}>
@@ -66,10 +66,17 @@ export const CarReel: React.FC<CarReelProps> = ({ data, format = "9x16" }) => {
       <SheetHUD
         animateIn={false}
         sections={[{ from: 0, durationInFrames: CAR_REEL.durationInFrames, sheet: `Dossier · ${data.hash}` }]}
-        topRight="Side elevation"
+        topRight={cover ? "" : "Side elevation"}
         bottomLeft="Sheet 01 / 01"
         size={cut ? { width: CROP_4X5.width, height: CROP_4X5.height } : undefined}
       />
     </AbsoluteFill>
   );
 };
+
+/**
+ * Instagram post cover and web poster: the reel in cover mode. Rendered as a still at BEAT.cover (end of the
+ * year scene) by scripts/render-ig-covers.mjs — the composition keeps the reel's full length, because a Sequence
+ * is clipped to its composition's duration (a 1-frame composition would drop every scene after the first).
+ */
+export const CarReelCover: React.FC<CarReelProps> = (props) => <CarReel {...props} cover />;

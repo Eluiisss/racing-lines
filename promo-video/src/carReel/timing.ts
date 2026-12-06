@@ -46,6 +46,11 @@ export const BEAT = {
   dimWheelbase: [288, 310],
   /** Commit node, name, year and hash under the drawing (≈2 s of reading before the crossfade). */
   card: [292, 322],
+  /**
+   * Instagram cover / web poster: the end of the year scene — make · country has typed in (origin ends 132)
+   * and the crossfade to the drawing has not started (144). Rendered from Covers/CarReelCover; scripts/render-ig-covers.mjs reads this line (keep `cover: <number>,`).
+   */
+  cover: 140,
   /** JL signature: pens sign, hatch seals to solid, hold, then the same motion in reverse. */
   signStart: 402,
   signDone: 420,

@@ -89,6 +89,11 @@ export const carReelSchema = z.object({
   format: z.enum(["9x16", "4x5"]).optional(),
   /** Extra seconds on the front axle (tyre drawing) before the camera pulls out. Default 0. */
   axleHold: z.number().min(0).max(2).optional(),
+  /**
+   * Still-cover mode (Covers/CarReelCover): no "Side elevation" label (the frame shows the year), and the year
+   * scale's baseline continues dashed to both edges as the profile grid's continuity rail.
+   */
+  cover: z.boolean().optional(),
   data: z.custom<CarReelData>().optional(),
 });
 

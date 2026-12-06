@@ -23,7 +23,7 @@ const MONO_ADVANCE = 0.5859;
 const SCALE = { from: 1880, to: 2030, left: 140, right: 940, y: 1150 } as const;
 const yearX = (year: number) => lerp(SCALE.left, SCALE.right, (year - SCALE.from) / (SCALE.to - SCALE.from));
 
-export const YearScene: React.FC<{ data: CarReelData }> = ({ data }) => {
+export const YearScene: React.FC<{ data: CarReelData; rail?: boolean }> = ({ data, rail = false }) => {
   const abs = useCurrentFrame() + SCENE.year.from;
   const fonts = useChakraPetch();
   const yearAt = (f: number) => lerp(COUNT_FROM_YEAR, data.year, ramp(f, BEAT.count[0], BEAT.count[1], EASE.out));
@@ -50,6 +50,14 @@ export const YearScene: React.FC<{ data: CarReelData }> = ({ data }) => {
           Model year
         </SvgText>
         <DrawLine x1={SCALE.left} y1={SCALE.y} x2={SCALE.right} y2={SCALE.y} progress={appear} stroke={COLOR.line} opacity={OPACITY.strong} width={STROKE.fine} />
+        {/* Cover mode: the scale's baseline runs on, dashed, to both canvas edges — identical on every cover, so it
+            reads as one line across the Instagram grid (each tile's neighbours are the next / previous post). */}
+        {rail ? (
+          <g stroke={COLOR.line} strokeOpacity={OPACITY.soft * appear} strokeWidth={STROKE.fine} strokeDasharray="10 7" fill="none">
+            <path d={`M${SCALE.left} ${SCALE.y}H0`} />
+            <path d={`M${SCALE.right} ${SCALE.y}H${VIDEO.width}`} />
+          </g>
+        ) : null}
         <path d={ticks} stroke={COLOR.line} strokeOpacity={OPACITY.soft * appear} strokeWidth={STROKE.hair} fill="none" />
         {[1900, 1950, 2000].map((y) => (
           <SvgText key={y} x={yearX(y)} y={SCALE.y + 52} size={TYPE.micro} anchor="middle" opacity={appear}>

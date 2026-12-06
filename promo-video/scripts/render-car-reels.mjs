@@ -6,8 +6,8 @@
  *   reel-9x16.mp4   1080×1920 master (Reels / Stories)
  *   reel-4x5.mp4    1080×1350 (web dossier): the master's centred band, with the sheet frame (dossier /
  *                   hash / sheet labels) fitted inside the 4:5 frame — composition CarReel4x5
- *   poster.png      the car's Instagram cover (output/ig-covers/<slug>.png, rendered if missing),
- *                   1080×1350 — same 4:5 frame as reel-4x5.mp4, for <video poster>
+ *   poster.png      the car's Instagram cover (output/ig-covers/<slug>.png, re-rendered each time):
+ *                   reel-4x5.mp4 frozen at BEAT.cover (end of the year scene), for <video poster>
  *
  *   node scripts/render-car-reels.mjs                 the default slug list below
  *   node scripts/render-car-reels.mjs ford-gt-2017    any slug(s) with a record in ../src/content/cars
@@ -77,9 +77,9 @@ for (const slug of slugs) {
     writeFileSync(propsFile, JSON.stringify({ slug, format: "4x5", ...extra }));
     run(["render", "CarReel4x5", web, `--props=${propsFile}`, "--muted", "--codec=h264", "--log=error"], "render 4:5");
 
+    // Always re-render: the cover is a frame of this reel, so it must follow any change to it.
     const cover = path.join(root, "output/ig-covers", `${slug}.png`);
-    if (!existsSync(cover)) {
-      console.log(`  (no cover yet — rendering ${path.relative(root, cover)})`);
+    {
       const res = spawnSync(process.execPath, [path.join(root, "scripts/render-ig-covers.mjs"), slug], { cwd: root, stdio: "inherit" });
       if (res.status !== 0) {
         throw new Error(`cover render failed (exit ${res.status})`);
