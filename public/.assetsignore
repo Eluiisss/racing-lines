@@ -1,0 +1,6 @@
+# Files in dist/ that Cloudflare must not upload or serve.
+# Astro copies public/ into dist/, so this file ends up next to the assets.
+# Wrangler already skips .assetsignore, _headers and _redirects on its own.
+
+# 9:16 Instagram reels rendered locally by promo-video (gitignored, not used by the site).
+videos/

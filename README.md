@@ -25,16 +25,30 @@ Useful commands:
 
 Car records are JSON files validated by the Astro content collection. Follow [the car content guide](./docs/car-content.md) to add records and original SVG drawings.
 
-## Public deployment on Cloudflare Pages
+## Public deployment on Cloudflare Workers
 
-Cloudflare Pages can host the generated site publicly; no visitor login or backend is required for the museum pages.
+The site is served as Cloudflare Workers static assets, configured in [`wrangler.jsonc`](./wrangler.jsonc). There is no Worker script, so every request is a static asset request, which the free plan does not bill or cap. The site uses Astro's static output and does not need the Cloudflare SSR adapter.
 
-1. Connect the project repository to Cloudflare Pages.
-2. Set the build command to `npm run build` and the output directory to `dist`.
-3. Configure the Node.js version as `22.23.4` or newer (for example, set `NODE_VERSION` in the Pages build environment).
-4. Deploy. Pages will provide a public `*.pages.dev` address; a custom domain can be attached in Cloudflare.
+| Command | Purpose |
+| --- | --- |
+| `npm run cf:preview` | Build, then serve `dist/` locally through Wrangler (same routing and headers as production) |
+| `npm run deploy` | Build, then upload `dist/` to Cloudflare |
 
-This project uses Astro's static output and does not require the Cloudflare SSR adapter. Future accounts, comments, posts, or other social features will need a separate backend, storage, and moderation design.
+First deploy from this machine:
+
+1. Run `npx wrangler login` and authorise Wrangler in the browser with your Cloudflare account.
+2. Run `npm run deploy`. Wrangler prints the public `https://racing-lines.<subdomain>.workers.dev` address.
+3. Optional: attach a custom domain in the Cloudflare dashboard (Workers & Pages → racing-lines → Settings → Domains & Routes).
+
+Deploying on every push instead: in the dashboard, connect the GitHub repository to the `racing-lines` Worker (Settings → Builds), with build command `npm run build`, deploy command `npx wrangler deploy` and `NODE_VERSION` set to `22.23.4` or newer.
+
+What gets served:
+
+- `public/_headers` sets cache rules: hashed `/_astro/*` bundles are cached for a year, reels and drawings for a day.
+- `public/.assetsignore` keeps `public/videos/` (the 9:16 Instagram reels rendered by promo-video) out of the upload; the site only uses `public/reels/`.
+- Limits to keep in mind on the free plan: 25 MiB per file and 20,000 files per deployment. Move large video to R2 if a file ever gets near that size.
+
+Future accounts, comments, posts, or other social features will need a separate backend, storage, and moderation design.
 
 ## Design handoff
 

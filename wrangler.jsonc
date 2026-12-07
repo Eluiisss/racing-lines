@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers static-assets deployment for the Astro static build.
+  // No Worker script: every request is served straight from dist/, which keeps
+  // the site inside the free plan (static asset requests are not billed).
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "racing-lines",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./dist",
+    // Astro emits /cars/<slug>/index.html; serve /cars/<slug>/ for it.
+    "html_handling": "auto-trailing-slash",
+    // There is no custom 404 page yet; unknown paths return a plain 404.
+    "not_found_handling": "none"
+  }
+}

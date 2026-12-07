@@ -1,0 +1,12 @@
+# Cloudflare static-assets response headers (copied to dist/ by Astro).
+
+# Astro's bundled CSS/JS carry a content hash in the filename: cache forever.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Intro reels and drawings keep stable names; cache for a day, then revalidate.
+/reels/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/drawings/*
+  Cache-Control: public, max-age=86400, must-revalidate
