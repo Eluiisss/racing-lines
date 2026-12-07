@@ -5,6 +5,7 @@ import BrandMark from "../../components/BrandMark.astro";
 import Drawing from "../../components/Drawing.astro";
 import EngineBay from "../../components/EngineBay.astro";
 import DrawingSlider from "../../components/DrawingSlider.astro";
+import IntroReel from "../../components/IntroReel.astro";
 import {
   brandOf,
   commitHash,
@@ -81,6 +82,7 @@ if (related.length === 0) {
             .filter(Boolean)
             .join(" · ")}
         </p>
+        <IntroReel slug={data.slug} carName={`${data.make} ${data.model}`} />
       </div>
       <BrandMark brand={brand} size="lg" />
     </header>

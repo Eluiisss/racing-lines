@@ -101,18 +101,19 @@ Se extrajeron de cada dibujo las ruedas (llanta y neumático) en SVG, en vista o
 - **Qué:** un botón `↗` en la esquina superior derecha del visor, frente a la etiqueta de la vista. Abre el SVG de la vista actual, como "Abrir imagen en una pestaña nueva", y se actualiza al cambiar de vista.
 - **Matiz:** se abre el archivo tal cual, sobre el fondo del navegador, aunque el modo Ink esté activo.
 
-### 4.4 · Reel de entrada, una sola vez (pendiente)
+### 4.4 · Reel de entrada, una sola vez (hecho)
 
-- **Qué:** la primera vez que alguien entra en la ficha de un coche, el reel 4:5 se abre a pantalla completa, sin sonido. Al terminar se desvanece y aparece la ficha. Un botón **Play reel**, como el "Replay assembly" del Ford GT, permite volver a verlo.
-- **Encaje:** el reel empieza y termina en la hoja vacía; con el fondo de la capa en blanco papel, el paso a la ficha es continuo.
-- **Alojamiento (lo primero que hay que resolver):** `public/videos/` está fuera de git, así que los reels no llegan a Cloudflare Pages. Cada 4:5 pesa 4,2–4,7 MB. Opción recomendada: una versión web de unos 720×900 (≈1–1,5 MB) y commitear solo ese archivo y el `poster.png`. Alternativa: servirlos desde Cloudflare R2.
+- **Qué:** la primera vez que alguien entra en la ficha de un coche, el reel 4:5 se abre a pantalla completa, sin sonido, sobre el blanco del papel. Al terminar se desvanece y aparece la ficha. El botón **▶ Play reel**, bajo el subtítulo de la ficha, permite volver a verlo.
+- **Dónde está:** `src/components/IntroReel.astro`, incluido en la cabecera de `src/pages/cars/[slug].astro`. Si un coche no tiene vídeo, no aparece ni la capa ni el botón.
+- **Vídeos para la web:** `npm run web-reels` (desde `promo-video/`) convierte cada `public/videos/<slug>/reel-4x5.mp4` en `public/reels/<slug>.mp4`: 720×900, H.264, sin audio, preparado para empezar a reproducirse antes de descargarse entero. Pasan de 4,2–4,7 MB a 0,74–0,82 MB sin perder el detalle del trazo. Usa el ffmpeg que trae Remotion. Para publicarlos hay que commitear `public/reels/` (≈3,9 MB para los cinco).
+- **Una vez por coche:** se guarda en el navegador (`racing-lines:reel-seen:<slug>`) en cuanto empieza a reproducirse. Si el navegador no deja guardar, no se muestra solo, para no repetirlo en cada visita.
+- **Cuándo no se abre solo:** con `prefers-reduced-motion`, con ahorro de datos, sin JavaScript o si el navegador bloquea la reproducción automática. El botón sigue disponible.
 - **Experiencia:**
-  - botón **Skip** visible desde el principio, y Esc también cierra;
-  - la ficha se carga por debajo, así que nada la retrasa;
-  - no se muestra con `prefers-reduced-motion`, con ahorro de datos ni sin JavaScript;
-  - al llegar desde la línea de tiempo, se abre después de la transición del dibujo.
-- **"Una sola vez":** guardado en el navegador (`localStorage`, recomendado) o solo durante la visita (`sessionStorage`). No es seguimiento, así que no necesita aviso de cookies.
-- **Por decidir:** una vez por coche o una sola vez en toda la web.
+  - botón **Skip** y tecla Esc, ambos con el mismo fundido de salida;
+  - una línea de progreso bajo el vídeo;
+  - la página no se desplaza mientras está abierto y la ficha está cargada por debajo;
+  - al llegar desde la línea de tiempo, espera a que termine la transición del dibujo;
+  - al cerrar una repetición, el foco vuelve al botón **Play reel**.
 
 ## Cómo se conectan las ideas
 
@@ -137,10 +138,11 @@ Recorrido completo:
 
 ## Siguientes pasos
 
-1. **Reel de entrada en la ficha:** resolver el alojamiento de los vídeos y montar la capa de entrada con su botón para repetir (4.4).
+1. **Reel de entrada en la ficha:** hecho (4.4). Al añadir un coche, renderizar su reel y ejecutar `npm run web-reels`.
 2. **Publicar:** decidir el orden de publicación (recomendado: el orden del archivo) y redactar el texto de cada publicación con el nombre del modelo.
 3. **Revisión de rendimiento (anotado el 7 de diciembre):** la web empieza a notarse lenta. Queda para una revisión aparte. Puntos por donde empezar:
    - **Dibujos pesados:** `public/drawings` suma 4,2 MB; el `ford-gt-rear.svg` pesa 840 KB y el alzado del 207, 544 KB. Optimizarlos con SVGO o simplificar trazados.
    - **Lupa:** carga el SVG completo como fondo a 2–4×, y el navegador lo vuelve a rasterizar al moverla.
    - **Bloque X-ray del Ford GT:** inserta el SVG del motor en la página y anima cada línea.
+   - **Transición entre páginas:** en desarrollo, la consola muestra "Transition was aborted… Page already revealed" al abrir una ficha desde la línea de tiempo. Ocurre también sin el reel. Comprobar si pasa con la web compilada.
    - **Medir antes de cambiar:** Lighthouse en la Home y en una ficha, en móvil, para saber qué pesa más.

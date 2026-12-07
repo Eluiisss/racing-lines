@@ -38,6 +38,7 @@
     "render": "remotion render RacingLinesPromo output/racing-lines-promo.mp4",
     "covers": "node scripts/render-ig-covers.mjs",
     "car-reels": "node scripts/render-car-reels.mjs",
+    "web-reels": "node scripts/encode-web-reels.mjs",
     "contact-sheet": "node scripts/contact-sheet.mjs",
     "palette-audit": "node scripts/palette-audit.mjs",
     "upgrade": "remotion upgrade",

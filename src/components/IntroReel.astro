@@ -1,0 +1,230 @@
+---
+/**
+ * Intro reel: the car's 4:5 presentation reel, shown full screen once per car the first time a
+ * visitor opens its page, then it fades into the page. "Play reel" shows it again any time.
+ *
+ * Shown automatically only with JavaScript, without reduced motion or data saver, and after
+ * any page-to-page view transition. The video file is public/reels/<slug>.mp4
+ * (promo-video: `npm run web-reels`); without it nothing is rendered.
+ */
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+interface Props {
+  slug: string;
+  carName: string;
+}
+
+const { slug, carName } = Astro.props;
+const src = `/reels/${slug}.mp4`;
+const available = existsSync(join(process.cwd(), "public", "reels", `${slug}.mp4`));
+---
+
+{
+  available && (
+    <>
+      <button type="button" class="btn btn--ghost reel-play" data-reel-play hidden>
+        <span aria-hidden="true">▶</span> Play reel
+      </button>
+
+      <dialog class="reel" data-reel data-slug={slug} data-src={src} aria-label={`Presentation reel: ${carName}`}>
+        <div class="reel__frame">
+          <video class="reel__video" muted playsinline preload="none" disablepictureinpicture width="720" height="900" />
+          <span class="reel__progress" aria-hidden="true">
+            <span data-reel-progress />
+          </span>
+          <div class="reel__bar">
+            <span class="label reel__title">Reel · {carName}</span>
+            <button type="button" class="btn btn--ghost reel__skip" data-reel-close>
+              Skip <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </dialog>
+    </>
+  )
+}
+
+<script>
+  const FADE_MS = 450;
+  const seenKey = (slug: string) => `racing-lines:reel-seen:${slug}`;
+
+  const wasSeen = (slug: string) => {
+    try {
+      return localStorage.getItem(seenKey(slug)) === "1";
+    } catch {
+      return true; // no storage: never force the intro on every visit
+    }
+  };
+  const markSeen = (slug: string) => {
+    try {
+      localStorage.setItem(seenKey(slug), "1");
+    } catch {
+      /* nothing to remember with */
+    }
+  };
+
+  /** Resolves once any cross-document view transition (the drawing morph) has finished. */
+  const afterViewTransition = () => {
+    const running = document
+      .getAnimations()
+      .filter((a) => (a.effect as KeyframeEffect | null)?.pseudoElement?.startsWith("::view-transition"));
+    return Promise.allSettled(running.map((a) => a.finished));
+  };
+
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>("[data-reel]")) {
+    const slug = dialog.dataset.slug ?? "";
+    const video = dialog.querySelector("video")!;
+    const bar = dialog.querySelector<HTMLElement>("[data-reel-progress]");
+    const play = document.querySelector<HTMLButtonElement>("[data-reel-play]");
+    let frame = 0;
+    let closing = 0;
+    let replayed = false;
+
+    const tick = () => {
+      if (bar && video.duration) bar.style.transform = `scaleX(${video.currentTime / video.duration})`;
+      frame = requestAnimationFrame(tick);
+    };
+
+    const close = () => {
+      if (!dialog.open || closing) return;
+      cancelAnimationFrame(frame);
+      dialog.classList.add("is-closing");
+      closing = window.setTimeout(() => {
+        closing = 0;
+        video.pause();
+        dialog.classList.remove("is-closing", "is-playing");
+        dialog.close();
+        document.documentElement.classList.remove("reel-open");
+        if (replayed) play?.focus(); // back to where the viewer asked for it
+      }, FADE_MS);
+    };
+
+    const open = async (auto: boolean) => {
+      if (dialog.open) return;
+      replayed = !auto;
+      if (!video.getAttribute("src")) video.src = dialog.dataset.src ?? "";
+      video.currentTime = 0;
+      if (bar) bar.style.transform = "scaleX(0)";
+      document.documentElement.classList.add("reel-open");
+      dialog.showModal();
+      try {
+        await video.play();
+        if (auto) markSeen(slug);
+        frame = requestAnimationFrame(tick);
+      } catch {
+        close(); // autoplay refused or the file failed: just show the page
+      }
+    };
+
+    video.addEventListener("playing", () => dialog.classList.add("is-playing"));
+    video.addEventListener("ended", close);
+    video.addEventListener("error", close);
+    dialog.querySelector("[data-reel-close]")?.addEventListener("click", close);
+    dialog.addEventListener("cancel", (e) => {
+      e.preventDefault(); // Esc: fade out like Skip instead of vanishing
+      close();
+    });
+
+    if (play) {
+      play.hidden = false;
+      play.addEventListener("click", () => open(false));
+    }
+
+    const quiet =
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    if (!quiet && !wasSeen(slug)) afterViewTransition().then(() => open(true));
+  }
+</script>
+
+<style>
+  .reel-play[hidden] {
+    display: none;
+  }
+  .reel-play {
+    margin-top: 16px;
+  }
+
+  :global(html.reel-open) {
+    overflow: hidden;
+  }
+
+  /* Full-screen sheet in the paper colour: the reel starts and ends on a blank sheet, so the
+     page appears to come out of it. */
+  .reel {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: clamp(12px, 3vh, 32px) var(--gutter);
+    border: 0;
+    background: var(--paper);
+    color: var(--ink);
+    opacity: 0;
+    transition: opacity 450ms var(--ease);
+  }
+  .reel[open] {
+    display: grid;
+    place-items: center;
+    opacity: 1;
+  }
+  @starting-style {
+    .reel[open] {
+      opacity: 0;
+    }
+  }
+  .reel.is-closing {
+    opacity: 0;
+  }
+  .reel::backdrop {
+    background: var(--paper);
+  }
+
+  .reel__frame {
+    display: grid;
+    gap: 10px;
+  }
+  .reel__video {
+    display: block;
+    width: auto;
+    height: min(calc(100dvh - 2 * clamp(12px, 3vh, 32px) - 64px), calc((100vw - 2 * var(--gutter)) * 1.25));
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--line-30);
+    background: var(--paper);
+    opacity: 0;
+    transition: opacity 300ms var(--ease);
+  }
+  .is-playing .reel__video {
+    opacity: 1;
+  }
+
+  .reel__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .reel__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .reel__skip {
+    min-height: 36px;
+    padding-block: 0;
+  }
+  .reel__progress {
+    height: 1px;
+    margin-top: -9px;
+    background: var(--line-30);
+  }
+  .reel__progress span {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+</style>
