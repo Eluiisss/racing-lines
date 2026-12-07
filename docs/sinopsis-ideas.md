@@ -1,6 +1,6 @@
 # Sinopsis · Banco de ideas: presentación de vehículos
 
-Estado a 6 de diciembre de 2026. Este documento recoge las tres ideas del banco de ideas, las decisiones tomadas, lo que ya existe en el repositorio y lo que queda por hacer. La tercera idea, las ruedas en la Home, se probó y se descartó.
+Estado a 7 de diciembre de 2026. Este documento recoge las tres ideas del banco de ideas, las decisiones tomadas, lo que ya existe en el repositorio y lo que queda por hacer. La tercera idea, las ruedas en la Home, se probó y se descartó.
 
 ## Idea central
 
@@ -81,6 +81,40 @@ Se extrajeron de cada dibujo las ruedas (llanta y neumático) en SVG, en vista o
 
 - **Requisitos:** respetar `prefers-reduced-motion` y el monocromo de `DESIGN.md` (#FFFFFF, #666666 con opacidad del 30 al 80 %, #2C2C2C).
 
+## 4 · Nuevas ideas para la web (7 de diciembre)
+
+### 4.1 · Redes sociales (hecho)
+
+- **Dónde:** enlaces de texto en el footer, `Instagram ↗` y `LinkedIn ↗`, sin logotipos de marca.
+- **Cómo:** las URL están en un único fichero, `src/lib/site.ts`. Para añadir otra red basta con sumarla a esa lista.
+- **Perfiles:** Instagram `@jl_racing_lines` y el perfil personal de LinkedIn. El enlace de Instagram se guarda sin el parámetro de seguimiento con el que se compartió.
+
+### 4.2 · Fondo #111111 en la galería (pendiente)
+
+- **Toggle:** un par de botones **Paper / Ink** en la barra de la galería, junto al selector de la lupa.
+- **Color:** los dibujos tienen rellenos blancos, así que no basta con cambiar el fondo. Un filtro CSS sobre los dibujos convierte el papel en #111111 exacto, la tinta (#2C2C2C) en #FFFFFF y las líneas secundarias (#666666) en gris claro, sin modificar los SVG. Es la combinación del post del Beetle.
+- **Alcance:** la galería y su lupa, la cuadrícula y las cotas del visor. La línea de tiempo y la ficha técnica siguen en blanco.
+- **Preferencia:** se recuerda en el navegador al pasar de un coche a otro.
+
+### 4.3 · Abrir el dibujo en una pestaña nueva (pendiente)
+
+- **Qué:** un botón `↗` en la barra de la galería que abre el SVG de la vista actual, como "Abrir imagen en una pestaña nueva". Se actualiza al cambiar de vista.
+- **Matiz:** se abre el archivo tal cual, siempre sobre blanco, aunque el modo #111 esté activo.
+- **Conviene hacerlo junto con la 4.2:** tocan el mismo componente (`DrawingSlider`).
+
+### 4.4 · Reel de entrada, una sola vez (pendiente)
+
+- **Qué:** la primera vez que alguien entra en la ficha de un coche, el reel 4:5 se abre a pantalla completa, sin sonido. Al terminar se desvanece y aparece la ficha. Un botón **Play reel**, como el "Replay assembly" del Ford GT, permite volver a verlo.
+- **Encaje:** el reel empieza y termina en la hoja vacía; con el fondo de la capa en blanco papel, el paso a la ficha es continuo.
+- **Alojamiento (lo primero que hay que resolver):** `public/videos/` está fuera de git, así que los reels no llegan a Cloudflare Pages. Cada 4:5 pesa 4,2–4,7 MB. Opción recomendada: una versión web de unos 720×900 (≈1–1,5 MB) y commitear solo ese archivo y el `poster.png`. Alternativa: servirlos desde Cloudflare R2.
+- **Experiencia:**
+  - botón **Skip** visible desde el principio, y Esc también cierra;
+  - la ficha se carga por debajo, así que nada la retrasa;
+  - no se muestra con `prefers-reduced-motion`, con ahorro de datos ni sin JavaScript;
+  - al llegar desde la línea de tiempo, se abre después de la transición del dibujo.
+- **"Una sola vez":** guardado en el navegador (`localStorage`, recomendado) o solo durante la visita (`sessionStorage`). No es seguimiento, así que no necesita aviso de cookies.
+- **Por decidir:** una vez por coche o una sola vez en toda la web.
+
 ## Cómo se conectan las ideas
 
 | Pieza | Año | Commit |
@@ -88,7 +122,7 @@ Se extrajeron de cada dibujo las ruedas (llanta y neumático) en SVG, en vista o
 | Reel | Escena 2, el contador | Intro `git checkout <hash>` y tarjeta final |
 | Portada (frame 140) | El protagonista | Hash en la esquina, coches anteriores como nodos, línea continua en el perfil |
 | Home | Eje de la línea de tiempo | Árbol de commits e índice de modelos |
-| Ficha web | Ficha técnica; vídeo 4:5 pendiente de integrar | Hash del coche |
+| Ficha web | Ficha técnica; reel 4:5 de entrada pendiente (4.4) | Hash del coche |
 
 Recorrido completo:
 
@@ -104,5 +138,6 @@ Recorrido completo:
 
 ## Siguientes pasos
 
-1. **Integrar el vídeo en la ficha:** `reel-4x5.mp4` en `src/pages/cars/[slug]`, en bucle, sin sonido, con `poster.png`, `preload="none"` y una alternativa cuando el sistema pide reducir el movimiento (`prefers-reduced-motion`).
-2. **Publicar:** decidir el orden de publicación (recomendado: el orden del archivo) y redactar el texto de cada publicación con el nombre del modelo.
+1. **Galería:** fondo #111111 con toggle y botón para abrir el dibujo en otra pestaña (4.2 y 4.3).
+2. **Reel de entrada en la ficha:** resolver el alojamiento de los vídeos y montar la capa de entrada con su botón para repetir (4.4).
+3. **Publicar:** decidir el orden de publicación (recomendado: el orden del archivo) y redactar el texto de cada publicación con el nombre del modelo.
