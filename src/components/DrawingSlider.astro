@@ -67,8 +67,20 @@ const pad = (n: number) => String(n).padStart(2, "0");
           ))
         }
       </div>
+      <div class="zoom" role="group" aria-label="Sheet colour">
+        <button type="button" class="zoom__btn zoom__btn--word" data-sheet="paper" aria-pressed="true">Paper</button>
+        <button type="button" class="zoom__btn zoom__btn--word" data-sheet="ink" aria-pressed="false">Ink</button>
+      </div>
     </div>
   </div>
+  <script is:inline>
+    // Apply the saved sheet colour before first paint, so an ink sheet never flashes white.
+    try {
+      if (localStorage.getItem("racing-lines:sheet") === "ink") {
+        document.currentScript.parentElement.classList.add("is-ink");
+      }
+    } catch {}
+  </script>
 
   <div class="slider__viewport ticks">
     <ul
@@ -121,6 +133,19 @@ const pad = (n: number) => String(n).padStart(2, "0");
       <span data-hud-title>{slides[0]?.title}</span>
       <span class="hud__zoom">· <span data-hud-zoom>3</span>× · X <b data-hud-x>0000</b> Y <b data-hud-y>0000</b></span>
     </p>
+
+    {/* Like "Open image in new tab": the active view's SVG file, as drawn. */}
+    <a
+      class="open"
+      data-open
+      href={slides[0]?.src}
+      target="_blank"
+      rel="noopener"
+      aria-label={`Open the ${slides[0]?.title.toLowerCase()} drawing in a new tab`}
+      title="Open drawing in a new tab"
+    >
+      <span aria-hidden="true">↗</span>
+    </a>
   </div>
 
   {
@@ -172,6 +197,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     const $ = (sel: string) => root.querySelector<HTMLElement>(sel);
     const count = $("[data-count]");
     const live = $("[data-live]");
+    const open = $("[data-open]");
     const hud = {
       code: $("[data-hud-code]"),
       title: $("[data-hud-title]"),
@@ -201,6 +227,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
       if (hud.code) hud.code.textContent = s.code ?? "";
       if (hud.title) hud.title.textContent = s.title ?? "";
       if (live) live.textContent = `${s.title}, view ${i + 1} of ${slides.length}`;
+      if (open && s.src) {
+        open.setAttribute("href", s.src);
+        open.setAttribute("aria-label", `Open the ${(s.title ?? "").toLowerCase()} drawing in a new tab`);
+      }
     };
     let ticking = false;
     track.addEventListener(
@@ -240,6 +270,24 @@ const pad = (n: number) => String(n).padStart(2, "0");
       }
     };
     zoomBtns.forEach((b) => b.addEventListener("click", () => setZoom(Number(b.dataset.zoom))));
+
+    /** Sheet colour behind the drawings: paper (white) or ink (#111111). Remembered. */
+    const SHEET_KEY = "racing-lines:sheet";
+    const sheetBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-sheet]")];
+    const setSheet = (sheet: string, remember = true) => {
+      const ink = sheet === "ink";
+      root.classList.toggle("is-ink", ink);
+      sheetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sheet === sheet)));
+      if (remember) {
+        try {
+          localStorage.setItem(SHEET_KEY, ink ? "ink" : "paper");
+        } catch {
+          /* storage unavailable: the choice lasts for this page only */
+        }
+      }
+    };
+    sheetBtns.forEach((b) => b.addEventListener("click", () => setSheet(b.dataset.sheet ?? "paper")));
+    setSheet(root.classList.contains("is-ink") ? "ink" : "paper", false);
 
     track.addEventListener("keydown", (e) => {
       const keys: Record<string, () => void> = {
@@ -389,8 +437,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
   .slider__tools {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 8px 12px;
   }
   .slider__hint--touch {
     display: none;
@@ -415,7 +464,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
   .is-loupe-off .slide__frame img {
     cursor: auto;
   }
-  .zoom__btn--off {
+  .zoom__btn--off,
+  .zoom__btn--word {
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -587,6 +637,93 @@ const pad = (n: number) => String(n).padStart(2, "0");
   .hud b {
     color: var(--ink);
     font-weight: 600;
+  }
+
+  /* Open the active drawing in a new tab: top-right corner, opposite the HUD. */
+  .open {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line-30);
+    background: rgb(255 255 255 / 0.85);
+    color: var(--ink);
+    font-size: var(--step-0);
+    text-decoration: none;
+    transition:
+      border-color 160ms var(--ease),
+      background-color 160ms var(--ease),
+      color 160ms var(--ease);
+  }
+  .open:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .open:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Ink sheet: #111111 behind the drawings, which stay as drawn ---------- */
+  .is-ink .slider__viewport {
+    border-color: #111111;
+    background:
+      linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 100% 32px,
+      linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 32px 100%,
+      #111111;
+  }
+  .is-ink .dim {
+    border-color: rgb(255 255 255 / 0.6);
+  }
+  .is-ink .dim::before {
+    border-color: rgb(255 255 255 / 0.6);
+  }
+  .is-ink .dim span {
+    background: #111111;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .is-ink .hud,
+  .is-ink .open {
+    border-color: rgb(255 255 255 / 0.2);
+    background: rgb(17 17 17 / 0.85);
+    color: rgb(255 255 255 / 0.7);
+  }
+  .is-ink .hud b {
+    color: #ffffff;
+  }
+  .is-ink .open:hover {
+    border-color: #ffffff;
+    background: #ffffff;
+    color: #111111;
+  }
+  .is-ink .open:focus-visible,
+  .is-ink .slider__track:focus-visible {
+    outline-color: #ffffff;
+  }
+  .is-ink .loupe {
+    border-color: #ffffff;
+    background-color: #111111;
+    box-shadow:
+      0 0 0 6px rgb(17 17 17 / 0.7),
+      0 18px 40px -20px rgb(0 0 0 / 0.8);
+  }
+  .is-ink .loupe::before {
+    --ink: #ffffff;
+  }
+  .is-ink .loupe.is-touch::after {
+    border-color: #ffffff;
+  }
+  .slider__viewport,
+  .dim span,
+  .hud {
+    transition:
+      background-color 240ms var(--ease),
+      border-color 240ms var(--ease);
   }
   .hud__zoom {
     display: none;

@@ -89,18 +89,17 @@ Se extrajeron de cada dibujo las ruedas (llanta y neumático) en SVG, en vista o
 - **Cómo:** las URL están en un único fichero, `src/lib/site.ts`. Para añadir otra red basta con sumarla a esa lista.
 - **Perfiles:** Instagram `@jl_racing_lines` y el perfil personal de LinkedIn. El enlace de Instagram se guarda sin el parámetro de seguimiento con el que se compartió.
 
-### 4.2 · Fondo #111111 en la galería (pendiente)
+### 4.2 · Fondo #111111 en la galería (hecho)
 
 - **Toggle:** un par de botones **Paper / Ink** en la barra de la galería, junto al selector de la lupa.
-- **Color:** los dibujos tienen rellenos blancos, así que no basta con cambiar el fondo. Un filtro CSS sobre los dibujos convierte el papel en #111111 exacto, la tinta (#2C2C2C) en #FFFFFF y las líneas secundarias (#666666) en gris claro, sin modificar los SVG. Es la combinación del post del Beetle.
-- **Alcance:** la galería y su lupa, la cuadrícula y las cotas del visor. La línea de tiempo y la ficha técnica siguen en blanco.
-- **Preferencia:** se recuerda en el navegador al pasar de un coche a otro.
+- **Color:** solo cambia el fondo del visor a #111111, con su cuadrícula en blanco al 7 %. Los dibujos se muestran **tal cual son los SVG**, con sus rellenos blancos. Se propuso un filtro CSS que invertía los dibujos (tinta en blanco), pero se descartó.
+- **Alcance:** el visor, la lupa, la etiqueta de la vista, la cota de longitud y el botón de abrir. La línea de tiempo y la ficha técnica siguen en blanco.
+- **Preferencia:** se recuerda en el navegador (`racing-lines:sheet`) al pasar de un coche a otro, y se aplica antes del primer pintado para que no parpadee en blanco.
 
-### 4.3 · Abrir el dibujo en una pestaña nueva (pendiente)
+### 4.3 · Abrir el dibujo en una pestaña nueva (hecho)
 
-- **Qué:** un botón `↗` en la barra de la galería que abre el SVG de la vista actual, como "Abrir imagen en una pestaña nueva". Se actualiza al cambiar de vista.
-- **Matiz:** se abre el archivo tal cual, siempre sobre blanco, aunque el modo #111 esté activo.
-- **Conviene hacerlo junto con la 4.2:** tocan el mismo componente (`DrawingSlider`).
+- **Qué:** un botón `↗` en la esquina superior derecha del visor, frente a la etiqueta de la vista. Abre el SVG de la vista actual, como "Abrir imagen en una pestaña nueva", y se actualiza al cambiar de vista.
+- **Matiz:** se abre el archivo tal cual, sobre el fondo del navegador, aunque el modo Ink esté activo.
 
 ### 4.4 · Reel de entrada, una sola vez (pendiente)
 
@@ -138,6 +137,10 @@ Recorrido completo:
 
 ## Siguientes pasos
 
-1. **Galería:** fondo #111111 con toggle y botón para abrir el dibujo en otra pestaña (4.2 y 4.3).
-2. **Reel de entrada en la ficha:** resolver el alojamiento de los vídeos y montar la capa de entrada con su botón para repetir (4.4).
-3. **Publicar:** decidir el orden de publicación (recomendado: el orden del archivo) y redactar el texto de cada publicación con el nombre del modelo.
+1. **Reel de entrada en la ficha:** resolver el alojamiento de los vídeos y montar la capa de entrada con su botón para repetir (4.4).
+2. **Publicar:** decidir el orden de publicación (recomendado: el orden del archivo) y redactar el texto de cada publicación con el nombre del modelo.
+3. **Revisión de rendimiento (anotado el 7 de diciembre):** la web empieza a notarse lenta. Queda para una revisión aparte. Puntos por donde empezar:
+   - **Dibujos pesados:** `public/drawings` suma 4,2 MB; el `ford-gt-rear.svg` pesa 840 KB y el alzado del 207, 544 KB. Optimizarlos con SVGO o simplificar trazados.
+   - **Lupa:** carga el SVG completo como fondo a 2–4×, y el navegador lo vuelve a rasterizar al moverla.
+   - **Bloque X-ray del Ford GT:** inserta el SVG del motor en la página y anima cada línea.
+   - **Medir antes de cambiar:** Lighthouse en la Home y en una ficha, en móvil, para saber qué pesa más.
