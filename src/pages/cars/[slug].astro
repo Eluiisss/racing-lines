@@ -42,6 +42,7 @@ const groups = [
 ].filter((g) => g.rows.length > 0);
 
 // Related: explicit relatedCars first, otherwise same brand, otherwise nearest in time.
+const RELATED_COUNT = 4;
 const bySlug = new Map(all.map((c) => [c.data.slug, c]));
 let related = data.relatedCars.map((s) => bySlug.get(s)).filter((c): c is Car => Boolean(c));
 if (related.length === 0) {
@@ -52,8 +53,9 @@ if (related.length === 0) {
         Number(b.data.make === data.make) - Number(a.data.make === data.make) ||
         Math.abs(a.data.year - data.year) - Math.abs(b.data.year - data.year),
     )
-    .slice(0, 3);
+    .slice(0, RELATED_COUNT);
 }
+related = related.slice(0, RELATED_COUNT);
 ---
 
 <Base
@@ -392,7 +394,7 @@ if (related.length === 0) {
   }
   .related ul {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     margin: 0;
     padding: 0;
@@ -400,6 +402,7 @@ if (related.length === 0) {
   }
   .related__card {
     display: grid;
+    grid-template-rows: auto auto 1fr;
     gap: 8px;
     height: 100%;
     padding: 16px;
@@ -413,6 +416,13 @@ if (related.length === 0) {
   .related__card:hover {
     transform: translateY(-2px);
     border-color: var(--ink);
+  }
+  /* Same frame for every drawing, so years and names line up across the row. */
+  .related__card :global(.drawing__sheet) {
+    aspect-ratio: 2 / 1;
+  }
+  .related__card :global(.drawing__sheet img) {
+    min-height: 0;
   }
   .related__card:hover :global(.drawing__sheet img) {
     transform: scale(1.025);
@@ -431,12 +441,20 @@ if (related.length === 0) {
     margin-top: clamp(40px, 6vw, 64px);
   }
 
+  @media (max-width: 1024px) {
+    .related ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   @media (max-width: 860px) {
     .sheet__body {
       grid-template-columns: 1fr;
     }
   }
   @media (max-width: 560px) {
+    .related ul {
+      grid-template-columns: 1fr;
+    }
     .sheet__head {
       flex-direction: column-reverse;
     }
