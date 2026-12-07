@@ -27,6 +27,8 @@ Car records are JSON files validated by the Astro content collection. Follow [th
 
 ## Public deployment on Cloudflare Workers
 
+Step-by-step guide (Spanish): [docs/despliegue-cloudflare.md](./docs/despliegue-cloudflare.md).
+
 The site is served as Cloudflare Workers static assets, configured in [`wrangler.jsonc`](./wrangler.jsonc). There is no Worker script, so every request is a static asset request, which the free plan does not bill or cap. The site uses Astro's static output and does not need the Cloudflare SSR adapter.
 
 | Command | Purpose |
