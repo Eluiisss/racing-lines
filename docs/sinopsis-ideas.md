@@ -1,6 +1,6 @@
 # Sinopsis · Banco de ideas: presentación de vehículos
 
-Estado a 7 de diciembre de 2026. Este documento recoge las tres ideas del banco de ideas, las decisiones tomadas, lo que ya existe en el repositorio y lo que queda por hacer. La tercera idea, las ruedas en la Home, se probó y se descartó.
+Estado a 8 de diciembre de 2026. Este documento recoge las tres ideas del banco de ideas, las decisiones tomadas, lo que ya existe en el repositorio y lo que queda por hacer. La tercera idea, las ruedas en la Home, se probó y se descartó.
 
 ## Idea central
 
@@ -115,6 +115,30 @@ Se extrajeron de cada dibujo las ruedas (llanta y neumático) en SVG, en vista o
   - al llegar desde la línea de tiempo, espera a que termine la transición del dibujo;
   - al cerrar una repetición, el foco vuelve al botón **Play reel**.
 
+## 5 · Hacia la versión 1.0 (8 de diciembre)
+
+La revisión de rendimiento está hecha (ver "Siguientes pasos") y todo lo publicado está en `main`. Lo que queda para cerrar la 1.0:
+
+### Pedido
+
+- **Revisión del contenido:** contrastar cada dosier con 3 o 4 fuentes más (fabricante, prensa del motor, archivos de homologación). Primero una tabla por coche con cada dato, su fuente y si coincide; después los cambios. Los datos sin confirmar quedan marcados.
+- **SEO:**
+  - título y descripción de cada página;
+  - `alt` descriptivos en los dibujos;
+  - datos estructurados (JSON-LD de tipo `Vehicle` o `CreativeWork`);
+  - Open Graph con la portada del reel como imagen;
+  - `sitemap.xml`, `robots.txt` y URL canónicas.
+- **Producción en `main`:** todo lo que se ve en producción vive en `main`. Hecho el 8 de diciembre: `feat/drawing-gallery` (que ya incluía `feat/home-page` y `feat/promo-video`) se fusionó en `main`. A partir de ahora, ramas nuevas desde `main` y despliegue desde `main`.
+
+### Propuesto
+
+- **Página 404:** `wrangler.jsonc` indica que todavía no hay; ahora una ruta desconocida devuelve un 404 sin diseño.
+- **Dominio propio:** apuntarlo al despliegue de Cloudflare.
+- **Analítica sin cookies:** Cloudflare Web Analytics, para saber qué coches se visitan sin aviso de cookies.
+- **Accesibilidad:** contraste, navegación con teclado y lector de pantalla en la galería y el reel.
+- **Flujo para añadir coches:** una guía o comando que encadene JSON, dibujos, optimización (`npm run optimize:drawings`), reel (`car-reels` y `web-reels`) y portada (`covers`).
+- **Compartir:** en cada ficha, un enlace a la publicación de Instagram de ese coche, cuando empiecen las publicaciones.
+
 ## Cómo se conectan las ideas
 
 | Pieza | Año | Commit |
@@ -140,9 +164,13 @@ Recorrido completo:
 
 1. **Reel de entrada en la ficha:** hecho (4.4). Al añadir un coche, renderizar su reel y ejecutar `npm run web-reels`.
 2. **Publicar:** decidir el orden de publicación (recomendado: el orden del archivo) y redactar el texto de cada publicación con el nombre del modelo.
-3. **Revisión de rendimiento (anotado el 7 de diciembre):** la web empieza a notarse lenta. Queda para una revisión aparte. Puntos por donde empezar:
-   - **Dibujos pesados:** `public/drawings` suma 4,2 MB; el `ford-gt-rear.svg` pesa 840 KB y el alzado del 207, 544 KB. Optimizarlos con SVGO o simplificar trazados.
-   - **Lupa:** carga el SVG completo como fondo a 2–4×, y el navegador lo vuelve a rasterizar al moverla.
-   - **Bloque X-ray del Ford GT:** inserta el SVG del motor en la página y anima cada línea.
-   - **Transición entre páginas:** en desarrollo, la consola muestra "Transition was aborted… Page already revealed" al abrir una ficha desde la línea de tiempo. Ocurre también sin el reel. Comprobar si pasa con la web compilada.
-   - **Medir antes de cambiar:** Lighthouse en la Home y en una ficha, en móvil, para saber qué pesa más.
+3. **Revisión de rendimiento (8 de diciembre):**
+   - **Hecho:**
+     - **Dibujos:** `npm run optimize:drawings` (`node scripts/optimize-drawings.mjs --write`) los pasa por SVGO (precisión de 2 decimales, sin renombrar IDs ni fusionar trazados). `public/drawings` baja de 4,2 a 2,1 MB, y cada archivo se compara rasterizado antes y después: como mucho cambia un 0,016 % de píxeles (antialiasing). Volver a ejecutarlo tras exportar dibujos nuevos desde Figma.
+     - **Scroll:** la cuadrícula de puntos del fondo deja de usar `background-attachment: fixed` (Chrome repintaba toda la pantalla en cada frame de scroll) y pasa a una capa fija propia. La cabecera fija pierde el `backdrop-filter: blur`, que se recalculaba en cada frame sobre los dibujos; queda en blanco al 95 %.
+     - **Lupa:** usa una imagen dentro de la lente que se mueve con `transform`. El SVG solo se vuelve a rasterizar al cambiar el aumento, no en cada movimiento del ratón.
+   - **Pendiente:**
+     - **Máscaras de Figma:** el trazo "inside" se exporta como una máscara por línea; `ford-gt-rear.svg` tiene 582. Exportar con trazo centrado o convertirlo reduciría el coste de pintado, pero cambia ligeramente el grosor de las líneas, así que hay que decidirlo dibujo a dibujo.
+     - **React sin uso:** la integración `@astrojs/react` está instalada, pero ningún componente la usa. No llega al navegador; solo alarga la instalación y el build. Quitarla si no se va a usar.
+     - **Transición entre páginas:** en desarrollo, la consola muestra "Transition was aborted… Page already revealed" al abrir una ficha desde la línea de tiempo, con o sin reel. Comprobar con la web compilada.
+     - **Medir:** Lighthouse en la Home y en una ficha, en móvil, con la web compilada.
