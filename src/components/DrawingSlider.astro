@@ -126,7 +126,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
       }
     </ul>
 
-    <div class="loupe" data-loupe aria-hidden="true"></div>
+    <div class="loupe" data-loupe aria-hidden="true"><img alt="" decoding="async" draggable="false" data-loupe-img /></div>
 
     <p class="hud label" aria-hidden="true">
       <b data-hud-code>{slides[0]?.code}</b>
@@ -192,6 +192,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
     const track = root.querySelector<HTMLElement>("[data-track]")!;
     const slides = [...root.querySelectorAll<HTMLElement>("[data-slide]")];
     const loupe = root.querySelector<HTMLElement>("[data-loupe]")!;
+    const lens = loupe.querySelector<HTMLImageElement>("[data-loupe-img]")!;
+    // Last size given to the magnified image: only a new size makes the browser re-rasterise
+    // the SVG; moving it is a compositor-only transform.
+    let lensSize = "";
     const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-go]")];
     const zoomBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-zoom]")];
     const $ = (sel: string) => root.querySelector<HTMLElement>(sel);
@@ -339,9 +343,15 @@ const pad = (n: number) => String(n).padStart(2, "0");
       const bw = box.w * zoom;
       const bh = box.h * zoom;
       loupe.style.transform = `translate(${cx - d / 2}px, ${cy - d / 2}px)`;
-      loupe.style.backgroundImage = `url("${box.slide.dataset.src}")`;
-      loupe.style.backgroundSize = `${bw}px ${bh}px`;
-      loupe.style.backgroundPosition = `${d / 2 - fx * bw}px ${d / 2 - fy * bh}px`;
+      const src = box.slide.dataset.src ?? "";
+      if (lens.getAttribute("src") !== src) lens.src = src;
+      const size = `${Math.round(bw)}x${Math.round(bh)}`;
+      if (size !== lensSize) {
+        lensSize = size;
+        lens.style.width = `${Math.round(bw)}px`;
+        lens.style.height = `${Math.round(bh)}px`;
+      }
+      lens.style.transform = `translate(${d / 2 - fx * bw}px, ${d / 2 - fy * bh}px)`;
       loupe.classList.add("is-on");
       loupe.classList.toggle("is-touch", touch);
       root.classList.add("is-magnifying");
@@ -582,8 +592,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
     height: var(--d);
     border: 1.5px solid var(--ink);
     border-radius: 50%;
+    overflow: hidden;
     background-color: var(--paper);
-    background-repeat: no-repeat;
     box-shadow:
       0 0 0 6px rgb(255 255 255 / 0.7),
       0 18px 40px -20px rgb(44 44 44 / 0.6);
@@ -599,10 +609,20 @@ const pad = (n: number) => String(n).padStart(2, "0");
     opacity: 1;
     scale: 1;
   }
+  .loupe img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none;
+    will-change: transform;
+    pointer-events: none;
+    user-select: none;
+  }
   /* Crosshair ticks, as on the X-ray lens. */
   .loupe::before {
     content: "";
     position: absolute;
+    z-index: 1;
     inset: 0;
     border-radius: 50%;
     background:

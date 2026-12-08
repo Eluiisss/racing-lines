@@ -11,6 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "optimize:drawings": "node scripts/optimize-drawings.mjs --write",
     "cf:preview": "astro build && wrangler dev",
     "deploy": "astro build && wrangler deploy"
   },

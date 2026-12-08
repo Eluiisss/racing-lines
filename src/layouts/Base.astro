@@ -89,8 +89,9 @@ const year = new Date().getFullYear();
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(255 255 255 / 0.88);
-    backdrop-filter: blur(8px);
+    /* Near-opaque instead of backdrop-filter: a blur over the drawings is recomputed on
+       every scroll frame. */
+    background: rgb(255 255 255 / 0.95);
     border-bottom: 1px solid var(--ink);
   }
   .site-header__inner {
