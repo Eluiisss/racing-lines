@@ -81,6 +81,17 @@ Each car is a JSON file in `src/content/cars/`. Use a lowercase kebab-case filen
 - `relatedCars` contains the slugs of other records. Check that each referenced car exists before publishing.
 - Use `sources` to keep factual provenance for specifications and history.
 
+## Provenance and checks
+
+The car page lists the sources as `[KIND] Title` links. How each fact was checked stays out of the page: it lives in the record, as below, and in the review write-up. Each review is written up first in `docs/content-review/<slug>.md`, then applied to the record:
+
+- Give each source an `id`, a `kind` (`manufacturer`, `press`, `race-archive`, `reference`, `database`) and, when useful, a `note`. Sources are numbered on the page in list order.
+- Add a `check` to a specification row or history entry, and `introductionCheck` for the introduction:
+  `{ "status": "verified" | "corrected" | "unverified", "sources": ["ford-spec", "topgear-specs"], "note": "...", "was": { "value": "4,763 mm", "source": "guide-auto" } }`.
+- `verified`: two or more independent sources agree, the manufacturer's among them where one exists. `corrected`: the value changed; keep the old one in `was`. `unverified`: one source only, or the sources disagree.
+- Set `review.date` once the dossier is cross-checked.
+- Keep a source we stopped relying on in the list, with a `note` saying why, so a corrected value can still point to where the old one came from.
+
 ## Adding an artwork file
 
 For the example above, create `public/drawings/example-coupe-1968/front-three-quarter.svg`, then reference it using the public URL `/drawings/example-coupe-1968/front-three-quarter.svg`. The source illustration should be your own work or otherwise cleared for use.

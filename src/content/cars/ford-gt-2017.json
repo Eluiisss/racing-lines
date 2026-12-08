@@ -32,23 +32,179 @@
   },
   "specifications": {
     "powertrain": [
-      { "label": "Engine", "value": "3.5-litre twin-turbocharged EcoBoost V6" },
-      { "label": "Power", "value": "647 hp (SAE) at 6,250 rpm" },
-      { "label": "Torque", "value": "550 lb-ft (746 N·m) at 5,900 rpm" },
-      { "label": "Transmission", "value": "7-speed dual-clutch" }
+      {
+        "label": "Engine",
+        "value": "3.5-litre twin-turbocharged EcoBoost V6",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "ford-spec",
+            "topgear-specs",
+            "autoblog-reveal"
+          ]
+        }
+      },
+      {
+        "label": "Power",
+        "value": "647 hp (SAE) at 6,250 rpm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "ford-spec",
+            "ford-release",
+            "topgear-specs",
+            "autocar",
+            "ford-authority"
+          ]
+        }
+      },
+      {
+        "label": "Torque",
+        "value": "550 lb-ft (746 N·m) at 5,900 rpm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "ford-release",
+            "topgear-specs",
+            "autocar"
+          ],
+          "note": "Ford quotes 550 lb-ft; the N·m figure is our conversion."
+        }
+      },
+      {
+        "label": "Transmission",
+        "value": "7-speed Getrag dual-clutch transaxle",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "ford-spec",
+            "autoblog-reveal"
+          ]
+        }
+      }
     ],
     "chassis": [
-      { "label": "Layout", "value": "Mid-engine, rear-wheel drive" },
-      { "label": "Dry weight", "value": "1,385 kg" },
-      { "label": "Top speed", "value": "347 km/h (216 mph)" },
-      { "label": "Construction", "value": "Carbon-fibre monocoque with aluminium front and rear subframes, carbon-fibre body panels" },
-      { "label": "Suspension", "value": "Pushrod with hydraulically adjustable ride height" }
+      {
+        "label": "Layout",
+        "value": "Mid-engine, rear-wheel drive",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "ford-spec",
+            "topgear-specs"
+          ]
+        }
+      },
+      {
+        "label": "Dry weight",
+        "value": "1,385 kg",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "ford-spec",
+            "ford-release",
+            "topgear-specs"
+          ],
+          "note": "Without fluids. Road tests with fluids put it at about 1,500 kg."
+        }
+      },
+      {
+        "label": "Top speed",
+        "value": "347 km/h (216 mph)",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "ford-spec",
+            "ford-release",
+            "topgear-specs",
+            "autocar",
+            "ford-authority"
+          ],
+          "note": "Some early reports said 217 mph, before Ford published its figure."
+        }
+      },
+      {
+        "label": "Construction",
+        "value": "Carbon-fibre monocoque with integrated steel roll cage, aluminium front and rear subframes, carbon-fibre body panels",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "ford-spec",
+            "autoblog-reveal"
+          ],
+          "note": "The steel roll cage was added in the review, from Ford's spec sheet."
+        }
+      },
+      {
+        "label": "Suspension",
+        "value": "Pushrod and rocker with torsion bars, coil springs and DSSV dampers; ride height drops 50 mm in Track mode",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "ford-spec",
+            "multimatic",
+            "parkers"
+          ]
+        }
+      }
     ],
     "dimensions": [
-      { "label": "Length", "value": "4,763 mm" },
-      { "label": "Width", "value": "2,004 mm" },
-      { "label": "Height", "value": "1,110 mm" },
-      { "label": "Wheelbase", "value": "2,710 mm" }
+      {
+        "label": "Length",
+        "value": "4,779 mm",
+        "check": {
+          "status": "corrected",
+          "sources": [
+            "ford-spec"
+          ],
+          "note": "Ford's figure. Several spec databases list 4,763 mm.",
+          "was": {
+            "value": "4,763 mm",
+            "source": "guide-auto"
+          }
+        }
+      },
+      {
+        "label": "Width",
+        "value": "2,003 mm",
+        "check": {
+          "status": "corrected",
+          "sources": [
+            "ford-spec"
+          ],
+          "note": "Body only; 2,238 mm with mirrors.",
+          "was": {
+            "value": "2,004 mm",
+            "source": "guide-auto"
+          }
+        }
+      },
+      {
+        "label": "Height",
+        "value": "1,109 mm",
+        "check": {
+          "status": "corrected",
+          "sources": [
+            "ford-spec"
+          ],
+          "note": "In normal mode; 1,063 mm in Track mode.",
+          "was": {
+            "value": "1,110 mm",
+            "source": "guide-auto"
+          }
+        }
+      },
+      {
+        "label": "Wheelbase",
+        "value": "2,710 mm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "ford-spec",
+            "guide-auto"
+          ]
+        }
+      }
     ]
   },
   "history": {
@@ -57,33 +213,148 @@
       {
         "title": "Surprise reveal in Detroit",
         "detail": "Ford unveiled the new GT at the 2015 North American International Auto Show, presenting a carbon-bodied supercar with an EcoBoost V6 instead of the V8 used by earlier GTs.",
-        "year": 2015
+        "year": 2015,
+        "check": {
+          "status": "verified",
+          "sources": [
+            "autoblog-reveal",
+            "csmonitor-reveal"
+          ]
+        }
       },
       {
         "title": "Class win at Le Mans",
         "detail": "The racing version took the GTE-Pro class at the 2016 24 Hours of Le Mans with the No. 68 Ford Chip Ganassi Racing car, fifty years after the GT40's 1966 overall victory.",
-        "year": 2016
+        "year": 2016,
+        "check": {
+          "status": "verified",
+          "sources": [
+            "fiawec",
+            "lemans-official"
+          ]
+        }
       },
       {
         "title": "Production begins",
-        "detail": "Series production of the road car started in December 2016, with first customer cars counted as 2017 models.",
-        "year": 2016
+        "detail": "Series production started at Multimatic in Markham, Ontario, where the first car left the line on 16 December 2016; customer cars were 2017 models.",
+        "year": 2016,
+        "check": {
+          "status": "verified",
+          "sources": [
+            "racer-job1",
+            "topgear-job1",
+            "ford-spec"
+          ]
+        }
       }
     ]
   },
   "relatedCars": [],
   "sources": [
     {
-      "title": "Ford GT (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Ford_GT"
+      "id": "ford-spec",
+      "kind": "manufacturer",
+      "title": "Ford: GT technical specifications (German edition, May 2017)",
+      "url": "https://www.presseportal.de/en/download/document/59159df6450000cb184568ad-gt-technical-specs-de-3.pdf",
+      "note": "Ford's English sheet on media.ford.com was unavailable when we checked."
     },
     {
+      "id": "ford-release",
+      "kind": "manufacturer",
+      "title": "Ford Media Center: Ford GT delivers highest top speed, fastest lap times (25 January 2017)",
+      "url": "https://media.ford.com/content/fordmedia/feu/en/news/2017/01/25/ford-gt-delivers-highest-top-speed-fastest-lap-times.html",
+      "note": "The page now redirects; its figures are quoted by the press sources below."
+    },
+    {
+      "id": "topgear-specs",
+      "kind": "press",
+      "title": "Top Gear: Official: Ford GT produces 647hp and will do 216mph",
+      "url": "https://www.topgear.com/car-news/supercars/official-ford-gt-produces-647hp-and-will-do-216mph"
+    },
+    {
+      "id": "autocar",
+      "kind": "press",
+      "title": "Autocar: Ford GT confirmed with 647bhp and 216mph top speed",
+      "url": "https://www.autocar.co.uk/node/80429"
+    },
+    {
+      "id": "ford-authority",
+      "kind": "press",
       "title": "Ford Authority: The 2017 Ford GT makes 647 horsepower, 216 mph top speed",
       "url": "https://fordauthority.com/2017/01/the-2017-ford-gt-647-horsepower-216mph-top-speed/"
     },
     {
+      "id": "autoblog-reveal",
+      "kind": "press",
+      "title": "Autoblog: Ford GT gets sexy shape and EcoBoost power",
+      "url": "https://www.autoblog.com/news/2016-ford-gt-official"
+    },
+    {
+      "id": "csmonitor-reveal",
+      "kind": "press",
+      "title": "The Christian Science Monitor: New Ford GT supercar revealed at 2015 Detroit Auto Show",
+      "url": "https://csmonitor.com/Business/In-Gear/2015/0112/New-Ford-GT-supercar-revealed-at-2015-Detroit-Auto-Show"
+    },
+    {
+      "id": "racer-job1",
+      "kind": "press",
+      "title": "RACER: The ultimate gift: Ford GT deliveries begin",
+      "url": "https://racer.com/2016/12/16/the-ultimate-gift-ford-gt-deliveries-begin/"
+    },
+    {
+      "id": "topgear-job1",
+      "kind": "press",
+      "title": "Top Gear: The very first production Ford GT has been built",
+      "url": "https://www.topgear.com/car-news/supercars/very-first-production-ford-gt-has-been-built"
+    },
+    {
+      "id": "multimatic",
+      "kind": "reference",
+      "title": "Multimatic (suspension supplier): Adaptive suspension",
+      "url": "https://multimatic.com/manufacturing/suspension/adaptive-suspension"
+    },
+    {
+      "id": "parkers",
+      "kind": "press",
+      "title": "Parkers: Ford GT review",
+      "url": "https://www.parkers.co.uk/ford/gt/review"
+    },
+    {
+      "id": "fiawec",
+      "kind": "race-archive",
+      "title": "FIA WEC: Ford triumph on return to Le Mans",
+      "url": "https://www.fiawec.com/en/news/ford-triumph-on-return-to-le-mans/4181"
+    },
+    {
+      "id": "lemans-official",
+      "kind": "race-archive",
+      "title": "24 Hours of Le Mans: Words from the LM GTE Pro winners",
+      "url": "https://24h-lemans.com/en/news/words-from-the-lm-gte-pro-winners-41683"
+    },
+    {
+      "id": "wikipedia",
+      "kind": "reference",
+      "title": "Wikipedia: Ford GT",
+      "url": "https://en.wikipedia.org/wiki/Ford_GT",
+      "note": "Background only: its infobox mixes first-generation figures, so no figure here relies on it."
+    },
+    {
+      "id": "guide-auto",
+      "kind": "database",
       "title": "Car Guide (Guide Auto): 2017 Ford GT specifications",
-      "url": "https://www.guideautoweb.com/en/new-cars/compare/1949"
+      "url": "https://www.guideautoweb.com/en/new-cars/compare/1949",
+      "note": "Our earlier source for length, width and height, which differ from Ford's spec sheet."
     }
-  ]
+  ],
+  "introductionCheck": {
+    "status": "verified",
+    "sources": [
+      "ford-release",
+      "autoblog-reveal",
+      "fiawec"
+    ]
+  },
+  "review": {
+    "date": "2026-12-08"
+  }
 }

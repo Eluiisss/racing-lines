@@ -11,9 +11,30 @@ const drawingSrc = z
     "Use a lowercase SVG path under public/drawings, e.g. /drawings/model/front.svg",
   );
 
+/**
+ * How a statement was checked against the dossier's sources (see docs/content-review/).
+ * verified: two or more independent sources agree, the manufacturer's among them where one exists.
+ * corrected: we published something else before; `was` keeps the old value for transparency.
+ * unverified: only one source, or the sources disagree and none settles it.
+ */
+const check = z.object({
+  status: z.enum(["verified", "corrected", "unverified"]),
+  /** Ids from the dossier's `sources`. */
+  sources: z.array(z.string()).default([]),
+  note: z.string().trim().min(1).optional(),
+  was: z
+    .object({
+      value: z.string().trim().min(1),
+      /** Id of the source the old value came from. */
+      source: z.string().optional(),
+    })
+    .optional(),
+});
+
 const specification = z.object({
   label: z.string().trim().min(1),
   value: z.string().trim().min(1),
+  check: check.optional(),
 });
 
 const history = z.discriminatedUnion("format", [
@@ -25,6 +46,7 @@ const history = z.discriminatedUnion("format", [
           title: z.string().trim().min(1),
           detail: z.string().trim().min(1),
           year: z.number().int().min(1886).max(2100).optional(),
+          check: check.optional(),
         }),
       )
       .min(1)
@@ -63,6 +85,9 @@ const cars = defineCollection({
       .enum(["naturally-aspirated", "turbocharged", "supercharged", "hybrid", "electric"])
       .optional(),
     introduction: z.string().trim().min(1).optional(),
+    introductionCheck: check.optional(),
+    /** Set once the dossier has been cross-checked; shown on the car page. */
+    review: z.object({ date: z.iso.date(), notes: z.string().optional() }).optional(),
     drawings: z
       .array(
         z.object({
@@ -106,11 +131,28 @@ const cars = defineCollection({
     sources: z
       .array(
         z.object({
+          /** Short key used by `check.sources`, e.g. "ford-spec". */
+          id: z.string().regex(/^[a-z0-9-]+$/).optional(),
+          kind: z.enum(["manufacturer", "press", "race-archive", "reference", "database"]).optional(),
           title: z.string().trim().min(1),
           url: z.url(),
+          note: z.string().trim().min(1).optional(),
         }),
       )
       .default([]),
+  }).superRefine((car, ctx) => {
+    // Every source a check cites must exist in the dossier.
+    const ids = new Set(car.sources.map((s) => s.id).filter(Boolean));
+    const checks = [
+      car.introductionCheck,
+      ...Object.values(car.specifications).flat().map((r) => r.check),
+      ...(car.history.format === "highlights" ? car.history.entries.map((e) => e.check) : []),
+    ];
+    for (const c of checks) {
+      for (const id of [...(c?.sources ?? []), ...(c?.was?.source ? [c.was.source] : [])]) {
+        if (!ids.has(id)) ctx.addIssue({ code: "custom", message: `Unknown source id "${id}" in ${car.slug}` });
+      }
+    }
   }),
 });
 

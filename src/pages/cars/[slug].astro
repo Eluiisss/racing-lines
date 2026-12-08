@@ -15,6 +15,7 @@ import {
   spec,
   type Car,
 } from "../../lib/archive";
+import { SOURCE_KINDS } from "../../lib/provenance";
 
 export const getStaticPaths = (async () => {
   const cars = await getArchive();
@@ -166,12 +167,17 @@ related = related.slice(0, RELATED_COUNT);
         {
           data.sources.length > 0 && (
             <>
-              <h2 class="section-title sources-title">Sources</h2>
+              <h2 id="sources-title" class="section-title sources-title">Sources</h2>
+              <p class="sources__intro">
+                The facts on this page are not ours: they come from the sources below.
+              </p>
               <ul class="sources">
                 {data.sources.map((s) => (
                   <li>
-                    <a class="link" href={s.url} rel="noopener">
-                      {s.title}
+                    <a class="link" href={s.url} target="_blank" rel="noopener">
+                      {s.kind && <span class="sources__kind">[{SOURCE_KINDS[s.kind]}]</span>} {s.title}{" "}
+                      <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden">(opens in a new tab)</span>
                     </a>
                   </li>
                 ))}
@@ -376,10 +382,14 @@ related = related.slice(0, RELATED_COUNT);
   .sources-title {
     margin-top: 40px;
   }
+  .sources__intro {
+    color: var(--line);
+    font-size: var(--step--1);
+  }
   .sources {
     display: grid;
     gap: 8px;
-    margin: 0;
+    margin: 16px 0 0;
     padding: 0;
     list-style: none;
     font-size: var(--step--1);
@@ -387,6 +397,11 @@ related = related.slice(0, RELATED_COUNT);
   .sources a {
     display: inline-block;
     padding-block: 6px;
+  }
+  .sources__kind {
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .related {
