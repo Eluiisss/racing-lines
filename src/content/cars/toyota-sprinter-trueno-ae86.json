@@ -7,7 +7,7 @@
   "country": "Japan",
   "designation": "AE86 · GT-APEX 3-door",
   "propulsion": "naturally-aspirated",
-  "introduction": "When the fifth-generation Sprinter range moved to front-wheel drive in 1983, Toyota kept its sporty Trueno coupés on a rear-drive platform. The GT-APEX 3-door paired pop-up headlamps with the new twin-cam 4A-GE engine, creating a light, balanced car that later became a drifting icon.",
+  "introduction": "When the fifth-generation Sprinter sedans moved to front-wheel drive in 1983, Toyota kept its sporty Trueno coupés on a rear-drive platform. The GT-APEX 3-door paired pop-up headlamps with the new twin-cam 4A-GE engine, creating a light, balanced car that later became a drifting icon.",
   "drawings": [
     {
       "src": "/drawings/toyota-a86-trueno/toyota-a86-trueno.svg",
@@ -27,22 +27,161 @@
   ],
   "specifications": {
     "powertrain": [
-      { "label": "Engine", "value": "4A-GE (4A-GEU) 1,587 cc inline-4, DOHC 16-valve" },
-      { "label": "Power", "value": "130 PS at 6,600 rpm (JIS gross)" },
-      { "label": "Torque", "value": "15.2 kgf·m (149 N·m) at 5,200 rpm (JIS gross)" },
-      { "label": "Transmission", "value": "5-speed manual" }
+      {
+        "label": "Engine",
+        "value": "4A-GE (4A-GEU) 1,587 cc inline-4, DOHC 16-valve",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-75-trueno",
+            "toyota-release-1983",
+            "tgr-heritage-ae86",
+            "kuruma-news",
+            "jaf-mate"
+          ]
+        }
+      },
+      {
+        "label": "Power",
+        "value": "130 PS at 6,600 rpm (JIS gross)",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-75-trueno",
+            "toyota-release-1983",
+            "toyota-75-levin",
+            "kuruma-news",
+            "wikipedia-ae86"
+          ],
+          "note": "Toyota's lineage page footnotes all outputs as net, but its Levin table and period Japanese sources give 130 PS as a gross figure."
+        }
+      },
+      {
+        "label": "Torque",
+        "value": "15.2 kgf·m (149 N·m) at 5,200 rpm (JIS gross)",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-release-1983",
+            "kuruma-news",
+            "wikipedia-ae86"
+          ],
+          "note": "Toyota quotes 15.2 kg·m; the N·m figure is our conversion."
+        }
+      },
+      {
+        "label": "Transmission",
+        "value": "5-speed manual",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-75-trueno",
+            "hagerty-uk-tofu-tax"
+          ],
+          "note": "The T50 gearbox code appears only in Wikipedia, so it is left out."
+        }
+      }
     ],
     "chassis": [
-      { "label": "Layout", "value": "Front-engine, rear-wheel drive" },
-      { "label": "Front suspension", "value": "MacPherson strut" },
-      { "label": "Rear suspension", "value": "Four-link live axle with lateral rod and coil springs" },
-      { "label": "Body", "value": "3-door hatchback coupé (liftback)" }
+      {
+        "label": "Layout",
+        "value": "Front-engine, rear-wheel drive",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-75-trueno",
+            "toyota-release-1983",
+            "toyota-75-levin",
+            "jaf-mate"
+          ]
+        }
+      },
+      {
+        "label": "Front suspension",
+        "value": "MacPherson strut",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-75-trueno",
+            "wikipedia-ae86"
+          ]
+        }
+      },
+      {
+        "label": "Rear suspension",
+        "value": "Four-link live axle with lateral rod and coil springs",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-75-trueno",
+            "wikipedia-ae86",
+            "hagerty-uk-tofu-tax"
+          ]
+        }
+      },
+      {
+        "label": "Body",
+        "value": "3-door hatchback coupé (liftback)",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-75-trueno",
+            "tgr-heritage-ae86",
+            "wikipedia-ae86",
+            "jaf-mate"
+          ]
+        }
+      }
     ],
     "dimensions": [
-      { "label": "Length", "value": "4,205 mm" },
-      { "label": "Width", "value": "1,625 mm" },
-      { "label": "Height", "value": "1,335 mm" },
-      { "label": "Wheelbase", "value": "2,400 mm" }
+      {
+        "label": "Length",
+        "value": "4,205 mm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-75-trueno",
+            "wikipedia-ae86"
+          ],
+          "note": "Early (zenki) cars; the 1985–87 facelift measures 4,215 mm."
+        }
+      },
+      {
+        "label": "Width",
+        "value": "1,625 mm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-75-trueno",
+            "wikipedia-ae86",
+            "jaf-mate"
+          ]
+        }
+      },
+      {
+        "label": "Height",
+        "value": "1,335 mm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-75-trueno",
+            "wikipedia-ae86",
+            "jaf-mate"
+          ]
+        }
+      },
+      {
+        "label": "Wheelbase",
+        "value": "2,400 mm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-75-trueno",
+            "wikipedia-ae86",
+            "jaf-mate"
+          ]
+        }
+      }
     ]
   },
   "history": {
@@ -50,38 +189,136 @@
     "entries": [
       {
         "title": "Launched as a rear-drive holdout",
-        "detail": "Toyota released the fifth-generation Sprinter on 12 May 1983. While the sedans switched to front-wheel drive, the Trueno coupés stayed rear-wheel drive and were set apart from the sister Corolla Levin by retractable headlamps.",
-        "year": 1983
+        "detail": "Toyota released the fifth-generation Sprinter on 12 May 1983. While the sedans switched to front-wheel drive, the Trueno coupés stayed rear-wheel drive and were set apart from the sister Corolla Levin by retractable headlamps. Toyota lists its Takaoka plant and Kanto Auto Works as the builders.",
+        "year": 1983,
+        "check": {
+          "status": "verified",
+          "sources": [
+            "toyota-75-trueno",
+            "toyota-release-1983",
+            "toyota-75-levin",
+            "jaf-mate"
+          ]
+        }
       },
       {
         "title": "Replaced by front-drive successor",
         "detail": "AE86 production ended in 1987, when the next Sprinter Trueno (AE92) moved the line to front-wheel drive, leaving the AE86 as the last rear-drive Trueno of its era.",
-        "year": 1987
+        "year": 1987,
+        "check": {
+          "status": "verified",
+          "sources": [
+            "tgr-heritage-ae86",
+            "kuruma-news",
+            "wikipedia-ae86",
+            "toyota-release-1987",
+            "toyota-uk-corolla-1987"
+          ],
+          "note": "No Toyota page states the AE92 Trueno's drive layout directly; Toyota UK confirms the whole 1987 Corolla range moved to front-wheel drive."
+        }
       },
       {
         "title": "Pop-culture fame through Initial D",
         "detail": "The manga Initial D, first published in 1995, made a Sprinter Trueno its hero's mountain-pass delivery car, a role widely credited with driving up the car's collector value.",
-        "year": 1995
+        "year": 1995,
+        "check": {
+          "status": "verified",
+          "sources": [
+            "kuruma-news",
+            "toyota-au-tofu",
+            "wikipedia-ae86",
+            "hagerty-uk-tofu-tax"
+          ]
+        }
       }
     ]
   },
   "relatedCars": [],
   "sources": [
     {
+      "id": "toyota-75-trueno",
+      "kind": "manufacturer",
       "title": "Toyota 75 Years: Vehicle Lineage, Sprinter Trueno (5th generation)",
-      "url": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60009032/"
+      "url": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60009032/",
+      "note": "Its footnote calls every output net, and its 1,215 kg curb mass disagrees with every other source; neither is used here."
     },
     {
+      "id": "toyota-release-1983",
+      "kind": "manufacturer",
       "title": "Toyota Global Newsroom: Sprinter full model change press release (12 May 1983)",
       "url": "https://global.toyota/jp/detail/14120315"
     },
     {
-      "title": "Toyota AE86 (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Toyota_AE86"
+      "id": "toyota-75-levin",
+      "kind": "manufacturer",
+      "title": "Toyota 75 Years: Vehicle Lineage, Corolla Levin (5th generation)",
+      "url": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60003763/"
     },
     {
+      "id": "tgr-heritage-ae86",
+      "kind": "manufacturer",
+      "title": "Toyota Gazoo Racing: GR Heritage Parts, AE86 Corolla Levin / Sprinter Trueno (1983–1987)",
+      "url": "https://toyotagazooracing.com/gr/heritage/ae86"
+    },
+    {
+      "id": "toyota-release-1987",
+      "kind": "manufacturer",
+      "title": "Toyota Global Newsroom: Corolla and Sprinter full model change (15 May 1987)",
+      "url": "https://global.toyota/detail/7793465"
+    },
+    {
+      "id": "toyota-uk-corolla-1987",
+      "kind": "manufacturer",
+      "title": "Toyota UK Magazine: Toyota Corolla generations, 1987–1991",
+      "url": "https://mag.toyota.co.uk/toyota-corolla-generations-1987-1991"
+    },
+    {
+      "id": "toyota-au-tofu",
+      "kind": "manufacturer",
+      "title": "Toyota Australia GR Journal: Tofu and the Trueno",
+      "url": "https://www.toyota.com.au/gazoo-racing/journal/tofu-and-the-trueno"
+    },
+    {
+      "id": "kuruma-news",
+      "kind": "press",
       "title": "Kuruma News: AE86 Corolla Levin / Sprinter Trueno retrospective",
       "url": "https://kuruma-news.jp/post/248367/2"
+    },
+    {
+      "id": "jaf-mate",
+      "kind": "press",
+      "title": "JAF Mate: Today's memories, AE86 Levin / Trueno launch (12 May 1983)",
+      "url": "https://jafmate.jp/car/todays_memories_20260512.html"
+    },
+    {
+      "id": "hagerty-uk-tofu-tax",
+      "kind": "press",
+      "title": "Hagerty UK: Tofu tax? Toyota Corolla AE86 sells for £46,250",
+      "url": "https://www.hagerty.co.uk/articles/tofu-tax-toyota-corolla-ae86-sells-for-46250/"
+    },
+    {
+      "id": "wikipedia-ae86",
+      "kind": "reference",
+      "title": "Toyota AE86 (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Toyota_AE86",
+      "note": "Background, and the only source here for the facelift length and the T50 gearbox code."
     }
-  ]
+  ],
+  "introductionCheck": {
+    "status": "corrected",
+    "sources": [
+      "toyota-75-trueno",
+      "toyota-release-1983",
+      "toyota-75-levin",
+      "jaf-mate",
+      "toyota-au-tofu"
+    ],
+    "note": "Toyota says only the sedans moved to front-wheel drive; the coupés stayed rear-wheel drive.",
+    "was": {
+      "value": "When the fifth-generation Sprinter range moved to front-wheel drive in 1983"
+    }
+  },
+  "review": {
+    "date": "2026-12-08"
+  }
 }

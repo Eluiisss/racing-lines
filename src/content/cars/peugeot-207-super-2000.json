@@ -5,7 +5,7 @@
   "model": "207 Super 2000",
   "year": 2007,
   "country": "France",
-  "designation": "Group S2000 rally car",
+  "designation": "Super 2000 rally car",
   "propulsion": "naturally-aspirated",
   "introduction": "Peugeot Sport built the 207 Super 2000 to the FIA's S2000 rules, pairing a naturally aspirated 2.0-litre four with four-wheel drive and a sequential gearbox. It dominated the early Intercontinental Rally Challenge, winning the drivers' title in each of 2007, 2008 and 2009.",
   "drawings": [
@@ -27,48 +27,282 @@
   ],
   "specifications": {
     "powertrain": [
-      { "label": "Engine", "value": "2.0-litre (1,998 cc) naturally aspirated inline-4, 16 valves (EW10 J4S)" },
-      { "label": "Power", "value": "280 hp" },
-      { "label": "Transmission", "value": "SADEV 6-speed sequential, AP Racing clutch" }
+      {
+        "label": "Engine",
+        "value": "2.0-litre (1,998 cc) naturally aspirated inline-4, 16 valves (EW10 J4S)",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "carbodydesign-reveal",
+            "autopista-2007",
+            "supercars-net"
+          ]
+        }
+      },
+      {
+        "label": "Power",
+        "value": "280 hp at 8,500 rpm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "carbodydesign-reveal",
+            "autopista-2007",
+            "peugeot-rallye-fr",
+            "supercars-net"
+          ],
+          "note": "8,500 rpm is the rev limit set by the Super 2000 rules."
+        }
+      },
+      {
+        "label": "Transmission",
+        "value": "SADEV 6-speed sequential, twin-plate clutch",
+        "check": {
+          "status": "corrected",
+          "sources": [
+            "carbodydesign-reveal",
+            "autopista-2007",
+            "sadev-history",
+            "supercars-net"
+          ],
+          "note": "Peugeot specifies a twin-disc clutch but names no supplier.",
+          "was": {
+            "value": "SADEV 6-speed sequential, AP Racing clutch",
+            "source": "wikipedia-207"
+          }
+        }
+      }
     ],
     "chassis": [
-      { "label": "Layout", "value": "Front-engine, four-wheel drive" }
+      {
+        "label": "Layout",
+        "value": "Front-engine, four-wheel drive",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "carbodydesign-reveal",
+            "peugeot-rallye-fr",
+            "supercars-net"
+          ],
+          "note": "Transverse engine, three self-locking differentials."
+        }
+      }
     ],
-    "dimensions": []
+    "dimensions": [
+      {
+        "label": "Length",
+        "value": "4,030 mm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "carbodydesign-reveal",
+            "supercars-net"
+          ],
+          "note": "Wikipedia lists 4,000 mm without a source."
+        }
+      },
+      {
+        "label": "Width",
+        "value": "1,800 mm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "carbodydesign-reveal",
+            "supercars-net"
+          ],
+          "note": "Wikipedia lists 1,820 mm without a source."
+        }
+      },
+      {
+        "label": "Wheelbase",
+        "value": "2,560 mm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "carbodydesign-reveal",
+            "supercars-net"
+          ],
+          "note": "Wikipedia lists 2,486 mm without a source."
+        }
+      }
+    ]
   },
   "history": {
     "format": "highlights",
     "entries": [
       {
-        "title": "First outing at Antibes",
-        "detail": "Peugeot revealed the 207 S2000 in 2006 and gave it its first run at the Rallye d'Antibes that year, with Gilles Panizzi at the wheel.",
-        "year": 2006
+        "title": "Public debut at Antibes",
+        "detail": "Peugeot Sport first fired up the 207 Super 2000 on 16 May 2006 and revealed it that July. Its first public outing was as the course-opening car at the Rallye d'Antibes in October 2006, with Gilles Panizzi at the wheel, and the FIA homologated it on 1 February 2007.",
+        "year": 2006,
+        "check": {
+          "status": "corrected",
+          "sources": [
+            "carbodydesign-reveal",
+            "autopista-2007",
+            "peugeot-rallye-fr",
+            "forum-peugeot-homologation"
+          ],
+          "note": "Antibes was its first public appearance, outside the competition, not its first run.",
+          "was": {
+            "value": "Peugeot revealed the 207 S2000 in 2006 and gave it its first run at the Rallye d'Antibes that year, with Gilles Panizzi at the wheel.",
+            "source": "supercars-net"
+          }
+        }
       },
       {
         "title": "IRC champion at the first attempt",
         "detail": "Enrique García-Ojeda won the 2007 Intercontinental Rally Challenge drivers' title in a 207 S2000, and Peugeot took the manufacturers' crown.",
-        "year": 2007
+        "year": 2007,
+        "check": {
+          "status": "verified",
+          "sources": [
+            "crash-irc-2007",
+            "forum-peugeot-irc-2007",
+            "wikipedia-irc"
+          ]
+        }
       },
       {
         "title": "Three titles in a row",
-        "detail": "Nicolas Vouilloz in 2008 and Kris Meeke in 2009 extended the run, giving the 207 S2000 three consecutive IRC drivers' championships before Škoda's Fabia S2000 took over.",
-        "year": 2009
+        "detail": "Nicolas Vouilloz in 2008 and Kris Meeke in 2009 extended the run, giving the 207 S2000 three consecutive IRC drivers' championships, with Peugeot taking the manufacturers' title each year, before Škoda's Fabia S2000 took over in 2010.",
+        "year": 2009,
+        "check": {
+          "status": "verified",
+          "sources": [
+            "motorpasion-irc-2008",
+            "crash-irc-2008",
+            "caradisiac-irc-2008",
+            "autosport-irc-2009",
+            "paultan-207-s16",
+            "guinness-irc",
+            "autosport-irc-2010",
+            "wikipedia-irc"
+          ]
+        }
       }
     ]
   },
   "relatedCars": [],
   "sources": [
     {
-      "title": "Peugeot 207 S2000 (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Peugeot_207_S2000"
+      "id": "carbodydesign-reveal",
+      "kind": "manufacturer",
+      "title": "Car Body Design: Peugeot 207 Super 2000 (11 July 2006)",
+      "url": "https://www.carbodydesign.com/archive/2006/07/11-peugeot-207-super-2000/",
+      "note": "Reproduces Peugeot Sport's technical data, released with the car's first official image."
     },
     {
-      "title": "Intercontinental Rally Challenge (Wikipedia)",
+      "id": "sadev-history",
+      "kind": "reference",
+      "title": "Sadev (gearbox supplier): History",
+      "url": "https://www.sadev-tm.com/en/sadev/history/",
+      "note": "Sadev became the only gearbox supplier for S2000 in 2004; the page does not name the 207."
+    },
+    {
+      "id": "autopista-2007",
+      "kind": "press",
+      "title": "Autopista: Peugeot 207 Súper 2000 (19 February 2007)",
+      "url": "https://autopista.es/automovilismo/noticias-de-automovilismo/articulo/peugeot_super_35085.htm"
+    },
+    {
+      "id": "crash-irc-2007",
+      "kind": "press",
+      "title": "Crash.net: IRC: Ojeda and Peugeot officially crowned",
+      "url": "https://www.crash.net/wrc/news/120109/1/irc-ojeda-and-peugeot-officially-crowned"
+    },
+    {
+      "id": "crash-irc-2008",
+      "kind": "press",
+      "title": "Crash.net: IRC: Peugeot wins manufacturers' title",
+      "url": "https://www.crash.net/wrc/news/121899/1/irc-peugeot-wins-manufacturers-title"
+    },
+    {
+      "id": "caradisiac-irc-2008",
+      "kind": "press",
+      "title": "Caradisiac: IRC: Peugeot champion (30 September 2008)",
+      "url": "https://www.caradisiac.com/IRC-Peugeot-champion-27102.htm"
+    },
+    {
+      "id": "motorpasion-irc-2008",
+      "kind": "press",
+      "title": "Motorpasión: Nicolás Vouilloz es el nuevo campeón del IRC (25 October 2008)",
+      "url": "https://www.motorpasion.com/formula1/nicolas-vouilloz-es-el-nuevo-campeon-del-irc"
+    },
+    {
+      "id": "autosport-irc-2009",
+      "kind": "press",
+      "title": "Autosport: The 2009 IRC season review",
+      "url": "https://www.autosport.com/erc/feature/2548/the-2009-irc-season-review"
+    },
+    {
+      "id": "autosport-irc-2010",
+      "kind": "press",
+      "title": "Autosport: The 2010 IRC season review",
+      "url": "https://www.autosport.com/erc/feature/3207/the-2010-irc-season-review"
+    },
+    {
+      "id": "paultan-207-s16",
+      "kind": "press",
+      "title": "Paul Tan: Peugeot 207 S16 celebrates IRC domination (4 February 2010)",
+      "url": "https://paultan.org/2010/02/04/peugeot-207-s16-celebrates-irc-domination"
+    },
+    {
+      "id": "forum-peugeot-homologation",
+      "kind": "reference",
+      "title": "Forum-Peugeot: La 207 S2000 enfin homologuée (5 February 2007)",
+      "url": "https://www.forum-peugeot.com/la-207-s2000-enfin-homologuee/",
+      "note": "Enthusiast site summarising Peugeot's press release; gives the homologation date but not the number."
+    },
+    {
+      "id": "forum-peugeot-irc-2007",
+      "kind": "reference",
+      "title": "Forum-Peugeot: Peugeot champion en IRC avec des 207 S2000 (29 October 2007)",
+      "url": "https://www.forum-peugeot.com/peugeot-champion-en-irc-avec-des-207-s2000/"
+    },
+    {
+      "id": "peugeot-rallye-fr",
+      "kind": "reference",
+      "title": "Peugeot-Rallye.fr: La Peugeot 207 Super 2000",
+      "url": "https://www.peugeot-rallye.fr/peugeot-207-super-2000/",
+      "note": "Enthusiast site, not an official Peugeot page."
+    },
+    {
+      "id": "guinness-irc",
+      "kind": "reference",
+      "title": "Guinness World Records: Most Intercontinental Rally Challenge titles by a manufacturer",
+      "url": "https://www.guinnessworldrecords.com/world-records/101669-most-intercontinental-rally-challenge-titles-by-a-manufacturer"
+    },
+    {
+      "id": "wikipedia-irc",
+      "kind": "reference",
+      "title": "Wikipedia: Intercontinental Rally Challenge",
       "url": "https://en.wikipedia.org/wiki/Intercontinental_Rally_Challenge"
     },
     {
+      "id": "wikipedia-207",
+      "kind": "reference",
+      "title": "Wikipedia: Peugeot 207 S2000",
+      "url": "https://en.wikipedia.org/wiki/Peugeot_207_S2000",
+      "note": "Background only: our earlier source for the clutch supplier, which no other source confirms. Its dimensions and weight differ from Peugeot's."
+    },
+    {
+      "id": "supercars-net",
+      "kind": "database",
       "title": "Supercars.net: 2007 Peugeot 207 S2000",
-      "url": "https://www.supercars.net/blog/2007-peugeot-207-s2000/"
+      "url": "https://www.supercars.net/blog/2007-peugeot-207-s2000/",
+      "note": "Repeats Peugeot's 2006 figures. Our earlier source for the wording of the Antibes outing."
     }
-  ]
+  ],
+  "introductionCheck": {
+    "status": "verified",
+    "sources": [
+      "carbodydesign-reveal",
+      "autopista-2007",
+      "crash-irc-2007",
+      "motorpasion-irc-2008",
+      "autosport-irc-2009"
+    ]
+  },
+  "review": {
+    "date": "2026-12-08"
+  }
 }

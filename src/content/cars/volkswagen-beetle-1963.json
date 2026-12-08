@@ -7,7 +7,7 @@
   "country": "Germany",
   "designation": "Type 1 · 1200",
   "propulsion": "naturally-aspirated",
-  "introduction": "By 1963 the Beetle 1200 was a mature design: a rear-mounted, air-cooled flat-four driving the rear wheels under a rounded two-door body. Volkswagen had raised the engine's output to 34 PS for 1960, and the same shape later became a film star as Disney's Herbie.",
+  "introduction": "By 1963 the Beetle 1200 was a mature design: a rear-mounted, air-cooled flat-four driving the rear wheels under a rounded two-door body. Volkswagen had raised the engine's output to 34 PS in 1960, and the same shape later became a film star as Disney's Herbie.",
   "drawings": [
     {
       "src": "/drawings/volkswagen-beetle/volkswagen-beetle.svg",
@@ -27,22 +27,154 @@
   ],
   "specifications": {
     "powertrain": [
-      { "label": "Engine", "value": "1,192 cc air-cooled flat-four (77.0 × 64.0 mm), rear-mounted" },
-      { "label": "Power", "value": "34 PS (25 kW) at 3,600 rpm" },
-      { "label": "Torque", "value": "82 N·m at 2,000 rpm" },
-      { "label": "Transmission", "value": "4-speed manual" }
+      {
+        "label": "Engine",
+        "value": "1,192 cc air-cooled flat-four (77.0 × 64.0 mm), rear-mounted",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "vw-engine-versions",
+            "vw-vehicle-data",
+            "motorsport-1960",
+            "kfz-tech"
+          ]
+        }
+      },
+      {
+        "label": "Power",
+        "value": "34 PS DIN (25 kW) at 3,600 rpm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "vw-engine-versions",
+            "motorsport-1960",
+            "kfz-tech",
+            "jbugs-year-changes"
+          ],
+          "note": "European DIN rating. US-market cars were quoted at 40 hp SAE."
+        }
+      },
+      {
+        "label": "Torque",
+        "value": "82 N·m at 2,000 rpm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "vw-engine-versions",
+            "motorsport-1960"
+          ],
+          "note": "Motor Sport quoted 61 lb-ft, which is about 83 N·m."
+        }
+      },
+      {
+        "label": "Transmission",
+        "value": "4-speed manual, fully synchronised",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "motorsport-1960",
+            "kfz-tech",
+            "jbugs-year-changes",
+            "wikipedia-beetle"
+          ],
+          "note": "First gear gained synchromesh for the 1961 model year, which began in August 1960."
+        }
+      }
     ],
     "chassis": [
-      { "label": "Layout", "value": "Rear-engine, rear-wheel drive" },
-      { "label": "Top speed", "value": "115 km/h (71 mph)" },
-      { "label": "Rear suspension", "value": "Swing axle with hydraulic dampers" },
-      { "label": "Brakes", "value": "Hydraulic drums, single circuit" }
+      {
+        "label": "Layout",
+        "value": "Rear-engine, rear-wheel drive",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "vw-vehicle-data",
+            "kfz-tech"
+          ]
+        }
+      },
+      {
+        "label": "Top speed",
+        "value": "115 km/h (71 mph)",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "kfz-tech",
+            "motorsport-1960"
+          ],
+          "note": "Motor Sport gave 72 mph as both maximum and cruising speed; the mph figure here is our conversion."
+        }
+      },
+      {
+        "label": "Rear suspension",
+        "value": "Swing axle with hydraulic dampers",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "kfz-tech",
+            "wikipedia-beetle"
+          ]
+        }
+      },
+      {
+        "label": "Brakes",
+        "value": "Hydraulic drums, single circuit",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "kfz-tech",
+            "vw-chronicle-1961-1972"
+          ],
+          "note": "Volkswagen introduced dual-circuit brakes with the 1967 range."
+        }
+      }
     ],
     "dimensions": [
-      { "label": "Length", "value": "4,070 mm" },
-      { "label": "Width", "value": "1,540 mm" },
-      { "label": "Height", "value": "1,500 mm" },
-      { "label": "Wheelbase", "value": "2,400 mm" }
+      {
+        "label": "Length",
+        "value": "4,070 mm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "vw-vehicle-data",
+            "kfz-tech"
+          ]
+        }
+      },
+      {
+        "label": "Width",
+        "value": "1,540 mm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "vw-vehicle-data",
+            "wikipedia-beetle"
+          ],
+          "note": "Wikipedia gives 1,539–1,585 mm across all Beetle years."
+        }
+      },
+      {
+        "label": "Height",
+        "value": "1,500 mm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "vw-vehicle-data",
+            "wikipedia-beetle"
+          ]
+        }
+      },
+      {
+        "label": "Wheelbase",
+        "value": "2,400 mm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "vw-vehicle-data",
+            "kfz-tech"
+          ]
+        }
+      }
     ]
   },
   "history": {
@@ -51,41 +183,161 @@
       {
         "title": "Porsche's small car for Zündapp",
         "detail": "In 1931 motorcycle maker Zündapp commissioned Ferdinand Porsche's new Stuttgart design office to build a small people's car. The resulting Type 12 prototypes of 1931–32 already placed the engine at the rear, and are regarded as an early step towards the Beetle.",
-        "year": 1931
+        "year": 1931,
+        "check": {
+          "status": "verified",
+          "sources": [
+            "vw-chronicle-1904-1933",
+            "porsche-christophorus",
+            "wikipedia-type-12"
+          ]
+        }
       },
       {
         "title": "The Type 60 becomes the Volkswagen",
-        "detail": "Porsche received a contract in June 1934 to develop a state-backed people's car, designated Type 60. The first V1 and V2 prototypes ran in October 1935, leading to the KdF-Wagen that became the Volkswagen Type 1.",
-        "year": 1934
+        "detail": "Porsche received a contract in June 1934 to develop a state-backed people's car, designated Type 60. He presented the first prototype to the industry association's technical commission in July 1935, and the V2 convertible followed at the end of that year, leading to the KdF-Wagen that became the Volkswagen Type 1.",
+        "year": 1934,
+        "check": {
+          "status": "corrected",
+          "sources": [
+            "vw-chronicle-1934-1937",
+            "wikipedia-beetle"
+          ],
+          "note": "Volkswagen's chronicle dates the first prototype to 3 July 1935 and the V2 to the end of 1935.",
+          "was": {
+            "value": "The first V1 and V2 prototypes ran in October 1935.",
+            "source": "wikipedia-beetle"
+          }
+        }
       },
       {
         "title": "Cast as Herbie",
-        "detail": "Disney's The Love Bug, first released in December 1968, starred Herbie, a pearl-white Beetle with the racing number 53 that is identified as a 1963 model. Several Beetles were prepared for filming.",
-        "year": 1968
+        "detail": "Disney's The Love Bug, previewed in December 1968 and released in March 1969, starred Herbie, a pearl-white Beetle with the racing number 53 that is identified as a 1963 model. More than 20 Beetles were used in filming.",
+        "year": 1968,
+        "check": {
+          "status": "corrected",
+          "sources": [
+            "afi-love-bug",
+            "d23-love-bug",
+            "vw-za-love-bug",
+            "wikipedia-herbie"
+          ],
+          "note": "Previews ran on 6 and 13 December 1968; the film opened on 13 March 1969.",
+          "was": {
+            "value": "First released in December 1968.",
+            "source": "wikipedia-herbie"
+          }
+        }
       }
     ]
   },
   "relatedCars": [],
   "sources": [
     {
+      "id": "vw-engine-versions",
+      "kind": "manufacturer",
       "title": "Volkswagen Newsroom: Beetle 1200/1200 L engine versions",
       "url": "https://www.volkswagen-newsroom.com/en/engine-versions-beetle-kaefer-12001200l-profile-19586"
     },
     {
+      "id": "vw-vehicle-data",
+      "kind": "manufacturer",
       "title": "Volkswagen Newsroom: Beetle 1200/1200 L vehicle data",
-      "url": "https://www.volkswagen-newsroom.com/en/vehicle-data-beetle-kaefer-12001200l-profile-19585"
+      "url": "https://www.volkswagen-newsroom.com/en/vehicle-data-beetle-kaefer-12001200l-profile-19585",
+      "note": "Covers the 1200 from 1954 to 1985, not 1963 alone."
     },
     {
+      "id": "vw-chronicle-1904-1933",
+      "kind": "manufacturer",
+      "title": "Volkswagen Group chronicle: 1904 to 1933",
+      "url": "https://www.volkswagen-group.com/en/group/history/chronicle/1904-1933.html"
+    },
+    {
+      "id": "vw-chronicle-1934-1937",
+      "kind": "manufacturer",
+      "title": "Volkswagen Group chronicle: 1934 to 1937",
+      "url": "https://www.volkswagen-group.com/en/group/history/chronicle/1934-1937.html"
+    },
+    {
+      "id": "vw-chronicle-1961-1972",
+      "kind": "manufacturer",
+      "title": "Volkswagen Group chronicle: 1961 to 1972",
+      "url": "https://www.volkswagen-group.com/en/group/history/chronicle/1961-1972.html"
+    },
+    {
+      "id": "vw-za-love-bug",
+      "kind": "manufacturer",
+      "title": "Volkswagen South Africa: Remembering the Love Bug",
+      "url": "https://www.vw.co.za/en/volkswagen-experience/newsroom/remembering-the-love-bug.html"
+    },
+    {
+      "id": "porsche-christophorus",
+      "kind": "reference",
+      "title": "Porsche Christophorus: How It All Began",
+      "url": "https://newsroom.porsche.com/christophorus/en/2021/398/ferdinand-porsche-engineering.html"
+    },
+    {
+      "id": "motorsport-1960",
+      "kind": "press",
+      "title": "Motor Sport (September 1960): Important improvements to the Volkswagen",
+      "url": "https://motorsportmagazine.com/archive/article/september-1960/30/important-improvements-to-the-volkswagen"
+    },
+    {
+      "id": "kfz-tech",
+      "kind": "database",
       "title": "kfz-tech.de: VW Beetle 1963 technical data",
       "url": "https://www.kfz-tech.de/Engl/Hersteller/VW/VWKaefer1963.htm"
     },
     {
-      "title": "Porsche Type 12 (Wikipedia)",
+      "id": "jbugs-year-changes",
+      "kind": "database",
+      "title": "JBugs: VW Beetle year-by-year differences",
+      "url": "https://www.jbugs.com/year-break-differences.html"
+    },
+    {
+      "id": "afi-love-bug",
+      "kind": "reference",
+      "title": "AFI Catalog: The Love Bug (1969)",
+      "url": "https://catalog.afi.com/Film/21463-THE-LOVE-BUG"
+    },
+    {
+      "id": "d23-love-bug",
+      "kind": "reference",
+      "title": "D23: 5 high-speed facts about The Love Bug",
+      "url": "https://d23.com/did-you-know-5-high-speed-facts-about-the-love-bug/"
+    },
+    {
+      "id": "wikipedia-beetle",
+      "kind": "reference",
+      "title": "Wikipedia: Volkswagen Beetle",
+      "url": "https://en.wikipedia.org/wiki/Volkswagen_Beetle",
+      "note": "Our earlier source for the October 1935 prototype date, which Volkswagen's chronicle does not support."
+    },
+    {
+      "id": "wikipedia-type-12",
+      "kind": "reference",
+      "title": "Wikipedia: Porsche Type 12",
       "url": "https://en.wikipedia.org/wiki/Porsche_Type_12"
     },
     {
-      "title": "Herbie (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Herbie"
+      "id": "wikipedia-herbie",
+      "kind": "reference",
+      "title": "Wikipedia: Herbie",
+      "url": "https://en.wikipedia.org/wiki/Herbie",
+      "note": "Gives 24 December 1968 as the release date; the film went on general release in March 1969."
     }
-  ]
+  ],
+  "introductionCheck": {
+    "status": "verified",
+    "sources": [
+      "vw-vehicle-data",
+      "vw-engine-versions",
+      "motorsport-1960",
+      "wikipedia-herbie"
+    ],
+    "note": "The 34 PS engine arrived in 1960, for the 1961 model year."
+  },
+  "review": {
+    "date": "2026-12-08"
+  }
 }

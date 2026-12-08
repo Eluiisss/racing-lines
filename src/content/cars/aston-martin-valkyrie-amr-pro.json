@@ -27,17 +27,126 @@
   ],
   "specifications": {
     "powertrain": [
-      { "label": "Engine", "value": "Cosworth 6.5-litre naturally aspirated V12" },
-      { "label": "Power", "value": "Approx. 1,000 bhp (745 kW), manufacturer target" },
-      { "label": "Rev limit", "value": "11,000 rpm" },
-      { "label": "Hybrid system", "value": "Removed (road car's battery-electric system deleted to save weight)" }
+      {
+        "label": "Engine",
+        "value": "Cosworth 6.5-litre naturally aspirated V12",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "aston-amr-pro-performance",
+            "aston-press-2021",
+            "thedrive",
+            "carscoops"
+          ]
+        }
+      },
+      {
+        "label": "Power",
+        "value": "Approx. 1,000 bhp (745 kW), manufacturer target",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "aston-amr-pro-performance",
+            "aston-press-2021",
+            "thedrive",
+            "carexpert"
+          ],
+          "note": "Aston Martin gave 1,000 bhp as a target; 745 kW is the conversion."
+        }
+      },
+      {
+        "label": "Rev limit",
+        "value": "11,000 rpm",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "aston-amr-pro-performance",
+            "aston-press-2021",
+            "thedrive",
+            "evo-debut"
+          ],
+          "note": "Some spec databases give 11,100 rpm, the road car's redline."
+        }
+      },
+      {
+        "label": "Hybrid system",
+        "value": "Removed (road car's battery-electric system deleted to save weight)",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "aston-press-2021",
+            "thedrive",
+            "carexpert",
+            "motorsport-magazine"
+          ]
+        }
+      }
     ],
     "chassis": [
-      { "label": "Layout", "value": "Mid-engine, rear-wheel drive" },
-      { "label": "Wheelbase change", "value": "380 mm longer than the Valkyrie road car" },
-      { "label": "Track change", "value": "96 mm wider at the front, 115 mm wider at the rear than the road car" },
-      { "label": "Body", "value": "Carbon-fibre bodywork with carbon-fibre suspension wishbones and Perspex glazing" },
-      { "label": "Lateral acceleration", "value": "More than 3 g (manufacturer claim)" }
+      {
+        "label": "Layout",
+        "value": "Mid-engine, rear-wheel drive",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "ultimatecarpage",
+            "wikipedia"
+          ],
+          "note": "Aston Martin's pages do not state the layout outright; it is the Valkyrie's architecture."
+        }
+      },
+      {
+        "label": "Wheelbase change",
+        "value": "380 mm longer than the Valkyrie road car",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "aston-amr-pro-performance",
+            "aston-press-2021",
+            "carscoops",
+            "motorsport-magazine"
+          ]
+        }
+      },
+      {
+        "label": "Track change",
+        "value": "96 mm wider at the front, 115 mm wider at the rear than the road car",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "aston-amr-pro-performance",
+            "aston-press-2021",
+            "carscoops"
+          ],
+          "note": "CarExpert gives 116 mm for the rear track; Aston Martin says 115 mm."
+        }
+      },
+      {
+        "label": "Body",
+        "value": "Carbon-fibre bodywork with carbon-fibre suspension wishbones and Perspex glazing",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "aston-press-2021",
+            "thedrive",
+            "carexpert"
+          ],
+          "note": "Aston Martin: Perspex windscreen and side windows."
+        }
+      },
+      {
+        "label": "Lateral acceleration",
+        "value": "More than 3 g (manufacturer claim)",
+        "check": {
+          "status": "verified",
+          "sources": [
+            "aston-amr-pro-performance",
+            "aston-press-2021",
+            "thedrive",
+            "carscoops"
+          ]
+        }
+      }
     ],
     "dimensions": []
   },
@@ -46,38 +155,138 @@
     "entries": [
       {
         "title": "Concept shown at Geneva",
-        "detail": "Aston Martin first presented the track-only AMR Pro at the 2018 Geneva Motor Show as a companion to the Valkyrie road car developed with Red Bull Advanced Technologies.",
-        "year": 2018
+        "detail": "Aston Martin first presented the track-only AMR Pro at the 2018 Geneva Motor Show as a companion to the Valkyrie road car developed with Red Bull Advanced Technologies. That concept kept energy recovery and was announced as a run of 25 cars.",
+        "year": 2018,
+        "check": {
+          "status": "verified",
+          "sources": [
+            "drive-geneva-2018",
+            "aston-press-2021",
+            "wikipedia"
+          ]
+        }
+      },
+      {
+        "title": "Le Mans programme postponed",
+        "detail": "In February 2020 Aston Martin postponed the racing Valkyrie it had planned for the new Hypercar class of the World Endurance Championship and Le Mans. The AMR Pro grew out of that design.",
+        "year": 2020,
+        "check": {
+          "status": "verified",
+          "sources": [
+            "aston-hypercar-2020",
+            "aston-press-2021",
+            "motorsport-magazine"
+          ]
+        }
       },
       {
         "title": "Production version revealed",
-        "detail": "In June 2021 the company detailed the reworked production car, now without hybrid assistance, and set a run of 40 cars plus two prototypes, with first deliveries planned for the end of that year.",
-        "year": 2021
-      },
-      {
-        "title": "Le Mans lap target",
-        "detail": "Aston Martin said the car was designed to lap the 13.6 km Circuit de la Sarthe in roughly 3 minutes 20 seconds.",
-        "year": 2021
+        "detail": "In June 2021 the company detailed the reworked production car, now without hybrid assistance, and set a run of 40 cars plus two prototypes, with first deliveries planned for the end of that year. The first cars were handed over at the Bahrain Grand Prix in March 2022. Aston Martin said it was designed to lap the 13.626 km Circuit de la Sarthe in roughly 3 minutes 20 seconds.",
+        "year": 2021,
+        "check": {
+          "status": "verified",
+          "sources": [
+            "aston-press-2021",
+            "thedrive",
+            "motorsport-magazine",
+            "evo-debut",
+            "carexpert",
+            "lemans-circuit"
+          ],
+          "note": "Carscoops counts the two prototypes within the 40; Aston Martin lists them in addition. A manufacturer target from simulation, not a measured lap."
+        }
       }
     ]
   },
   "relatedCars": [],
   "sources": [
     {
+      "id": "aston-amr-pro-performance",
+      "kind": "manufacturer",
       "title": "Aston Martin: Valkyrie AMR Pro, performance",
       "url": "https://www.astonmartin.com/en/models/valkyrie-amr-pro/models-overlay-page---blistering-performance?m=1"
     },
     {
-      "title": "CarExpert: Aston Martin Valkyrie AMR Pro revealed (28 June 2021)",
-      "url": "https://carexpert.com.au/car-news/aston-martin-valkyrie-amr-pro-revealed"
+      "id": "aston-press-2021",
+      "kind": "manufacturer",
+      "title": "Aston Martin press release: Valkyrie AMR Pro (28 June 2021), via netcarshow.com",
+      "url": "https://www.netcarshow.com/aston_martin/2022-valkyrie_amr_pro",
+      "note": "Aston Martin's original release on media.astonmartin.com could not be found."
     },
     {
+      "id": "aston-hypercar-2020",
+      "kind": "manufacturer",
+      "title": "Aston Martin: Aston Martin to re-evaluate Hypercar race programme (19 February 2020)",
+      "url": "https://www.astonmartin.com/en/our-world/news/2020/2/19/aston-martin-to-re-evaluate-hypercar-race-programme"
+    },
+    {
+      "id": "carexpert",
+      "kind": "press",
+      "title": "CarExpert: Aston Martin Valkyrie AMR Pro revealed (28 June 2021)",
+      "url": "https://carexpert.com.au/car-news/aston-martin-valkyrie-amr-pro-revealed",
+      "note": "Gives 116 mm for the rear track; Aston Martin says 115 mm."
+    },
+    {
+      "id": "thedrive",
+      "kind": "press",
       "title": "The Drive: Aston Martin Valkyrie AMR Pro revs to 11,000 rpm and pulls over 3 g",
       "url": "https://www.thedrive.com/news/41300/aston-martin-valkyrie-amr-pro-revs-to-11000-rpm-and-pulls-over-3gs"
     },
     {
-      "title": "Aston Martin Valkyrie (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Aston_Martin_Valkyrie"
+      "id": "carscoops",
+      "kind": "press",
+      "title": "Carscoops: This is the Aston Martin Valkyrie AMR Pro with twice the downforce of the road car",
+      "url": "https://www.carscoops.com/2021/06/this-is-the-aston-martin-valkyrie-amr-pro-with-twice-the-downforce-of-the-road-car/"
+    },
+    {
+      "id": "motorsport-magazine",
+      "kind": "press",
+      "title": "Motor Sport: Aston Martin Valkyrie AMR Pro revives Le Mans hypercar project",
+      "url": "https://www.motorsportmagazine.com/articles/sports-cars/aston-martin-valkyrie-amr-pro-revives-le-mans-hypercar-project"
+    },
+    {
+      "id": "evo-debut",
+      "kind": "press",
+      "title": "evo: Aston Martin Valkyrie AMR Pro makes dynamic debut (21 March 2022)",
+      "url": "https://www.evo.co.uk/aston-martin/valkyrie/amr-pro"
+    },
+    {
+      "id": "drive-geneva-2018",
+      "kind": "press",
+      "title": "Drive (formerly CarAdvice): Aston Martin reveals track-only Valkyrie AMR Pro (March 2018)",
+      "url": "https://www.drive.com.au/news/aston-martin-reveals-track-only-valkyrie-amr-pro/"
+    },
+    {
+      "id": "lemans-circuit",
+      "kind": "race-archive",
+      "title": "24 Hours of Le Mans: A tough yet exhilarating circuit",
+      "url": "https://www.24h-lemans.com/en/news/a-tough-yet-exhilarating-circuit-49101"
+    },
+    {
+      "id": "ultimatecarpage",
+      "kind": "database",
+      "title": "Ultimatecarpage: Aston Martin Valkyrie AMR Pro specifications",
+      "url": "https://www.ultimatecarpage.com/spec/6967/Aston-Martin-Valkyrie-AMR-Pro.html"
+    },
+    {
+      "id": "wikipedia",
+      "kind": "reference",
+      "title": "Wikipedia: Aston Martin Valkyrie",
+      "url": "https://en.wikipedia.org/wiki/Aston_Martin_Valkyrie",
+      "note": "Background only: its AMR Pro power figure belongs to the 2018 hybrid concept, so no figure here relies on it alone."
     }
-  ]
+  ],
+  "introductionCheck": {
+    "status": "verified",
+    "sources": [
+      "aston-amr-pro-performance",
+      "aston-press-2021",
+      "thedrive",
+      "motorsport-magazine"
+    ],
+    "note": "The Le Mans lap time is Aston Martin's target, not a measured lap."
+  },
+  "review": {
+    "date": "2026-12-08"
+  }
 }
